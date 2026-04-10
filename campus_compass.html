@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusCompass — Find Your Perfect College</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0f1117;
+  --ink-soft: #2d3142;
+  --amber: #e8954a;
+  --amber-light: #f5b97a;
+  --amber-pale: #fdf0e3;
+  --sage: #4a7c59;
+  --sage-light: #d6ead9;
+  --sky: #3d6fa8;
+  --sky-light: #ddeaf8;
+  --coral: #c95c4a;
+  --coral-light: #fae8e5;
+  --paper: #faf9f6;
+  --paper-dark: #f0ede5;
+  --white: #ffffff;
+  --border: #e4e0d8;
+  --border-dark: #ccc8be;
+  --muted: #7a7670;
+  --muted-light: #aca8a0;
+  --ff-display: 'Fraunces', Georgia, serif;
+  --ff-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow: 0 2px 12px rgba(15,17,23,0.07);
+  --shadow-lg: 0 8px 32px rgba(15,17,23,0.11);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--paper); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--ink); display: flex; align-items: center;
+  justify-content: space-between; padding: 0 2rem; height: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.brand { font-family: var(--ff-display); font-size: 1.25rem; color: var(--amber); font-weight: 600; letter-spacing: -0.01em; cursor: pointer; flex-shrink: 0; }
+.brand span { color: rgba(255,255,255,0.9); }
+.nav-pills { display: flex; align-items: center; gap: 3px; }
+.nav-pill {
+  padding: 5px 12px; border-radius: 100px; border: 1px solid transparent;
+  color: rgba(255,255,255,0.45); font-size: 0.75rem; font-weight: 500;
+  cursor: pointer; background: none; font-family: var(--ff-body); transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-pill:hover { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.15); }
+.nav-pill.active { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: #fff; font-weight: 600; }
+.nav-pill.pro-pill { color: var(--amber); font-size: 0.72rem; }
+.nav-pill.pro-pill:hover { border-color: var(--amber); }
+.nav-pill.pro-pill.active { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.nav-pill.nav-pill-decide { font-size: 0.72rem; }
+.nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 4px; flex-shrink: 0; }
+.nav-pill.nav-pill-cta {
+  background: var(--amber); border-color: var(--amber); color: var(--ink);
+  font-weight: 700; font-size: 0.78rem; padding: 6px 14px;
+}
+.nav-pill.nav-pill-cta:hover { background: var(--amber-light); border-color: var(--amber-light); }
+
+/* ── PROGRESS ── */
+.progress-track { height: 2px; background: var(--paper-dark); }
+.progress-bar { height: 100%; background: linear-gradient(90deg, var(--amber), var(--amber-light)); transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+
+/* ── PAGES (sections) ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ════════════════════ LANDING ════════════════════ */
+.hero {
+  background: var(--ink);
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,149,74,0.12), transparent);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(232,149,74,0.15); border: 1px solid rgba(232,149,74,0.3);
+  color: var(--amber-light); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 100px; margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: var(--ff-display); font-weight: 600; font-size: clamp(2.4rem, 6vw, 4rem);
+  color: #fff; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.2rem;
+}
+.hero h1 em { color: var(--amber); font-style: italic; font-weight: 300; }
+.hero p {
+  color: rgba(255,255,255,0.55); font-size: 1.05rem; max-width: 500px;
+  margin: 0 auto 2.5rem; line-height: 1.65;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--amber); color: var(--ink); font-weight: 600;
+  font-size: 1rem; padding: 14px 32px; border-radius: 100px;
+  border: none; cursor: pointer; font-family: var(--ff-body);
+  transition: all 0.2s; box-shadow: 0 0 0 0 rgba(232,149,74,0.4);
+}
+.btn-primary:hover { background: var(--amber-light); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(232,149,74,0.35); }
+.hero-stats {
+  display: flex; justify-content: center; gap: 3rem; margin-top: 3.5rem;
+  padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.07);
+  flex-wrap: wrap;
+}
+.hero-stat .num { font-family: var(--ff-display); font-size: 2rem; font-weight: 700; color: var(--amber); }
+.hero-stat .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+.how-section { max-width: 860px; margin: 0 auto; padding: 4rem 2rem; }
+.section-title { font-family: var(--ff-display); font-size: 1.8rem; font-weight: 600; color: var(--ink); margin-bottom: 2rem; text-align: center; }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.how-card {
+  background: var(--white); border-radius: var(--radius); border: 1px solid var(--border);
+  padding: 1.5rem; transition: all 0.2s;
+}
+.how-card:hover { border-color: var(--amber); box-shadow: var(--shadow); }
+.how-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+.how-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+.how-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+.how-num {
+  display: inline-block; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--amber-pale); color: var(--amber); font-size: 0.68rem;
+  font-weight: 700; text-align: center; line-height: 22px; margin-bottom: 0.5rem;
+}
+
+/* ════════════════════ SURVEY ════════════════════ */
+.survey-shell { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+.steps-row { display: flex; align-items: center; gap: 0; margin-bottom: 2.5rem; }
+.step-node {
+  width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 0.72rem; font-weight: 600; flex-shrink: 0;
+  transition: all 0.3s; border: 2px solid var(--border); background: var(--paper); color: var(--muted-light);
+}
+.step-node.done { background: var(--sage); border-color: var(--sage); color: #fff; }
+.step-node.current { background: var(--ink); border-color: var(--ink); color: var(--amber); }
+.step-connector { flex: 1; height: 2px; background: var(--border); transition: background 0.3s; }
+.step-connector.done { background: var(--sage); }
+
+.q-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 2rem 2rem 1.75rem;
+  margin-bottom: 1.25rem; box-shadow: var(--shadow);
+}
+.q-tag {
+  font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--amber); background: var(--amber-pale); padding: 3px 10px;
+  border-radius: 100px; display: inline-block; margin-bottom: 0.8rem;
+}
+.q-title { font-family: var(--ff-display); font-size: 1.35rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.25; }
+.q-sub { font-size: 0.83rem; color: var(--muted); line-height: 1.55; margin-bottom: 1.4rem; }
+
+/* chips */
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 16px; border-radius: 100px; border: 1.5px solid var(--border);
+  font-size: 0.83rem; font-weight: 500; cursor: pointer; transition: all 0.18s;
+  background: var(--paper); color: var(--ink-soft); font-family: var(--ff-body);
+  user-select: none;
+}
+.chip:hover { border-color: var(--amber); color: var(--ink); }
+.chip.on { background: var(--ink); border-color: var(--ink); color: var(--amber); }
+.chip.single.on { background: var(--amber-pale); border-color: var(--amber); color: var(--ink); font-weight: 600; }
+
+/* range */
+.range-wrap { padding: 0.5rem 0; }
+.range-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted-light); margin-bottom: 6px; }
+input[type=range] {
+  -webkit-appearance: none; width: 100%; height: 5px;
+  border-radius: 3px; background: var(--paper-dark); outline: none; cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ink); border: 3px solid var(--amber); cursor: pointer;
+  transition: transform 0.15s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.range-val {
+  text-align: center; font-family: var(--ff-display); font-size: 1.8rem;
+  font-weight: 600; color: var(--ink); margin-top: 8px;
+}
+
+/* priority ranking */
+.rank-list { display: flex; flex-direction: column; gap: 8px; }
+.rank-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--paper); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 10px 14px; transition: border-color 0.15s, background 0.15s, opacity 0.15s, transform 0.15s;
+  cursor: grab; user-select: none;
+}
+.rank-item:hover { border-color: var(--amber-light); }
+.rank-item.dragging {
+  opacity: 0.45; cursor: grabbing; background: var(--amber-pale);
+  border-color: var(--amber); transform: scale(1.02);
+}
+.rank-item.drag-over {
+  border-color: var(--amber); background: var(--amber-pale);
+  transform: translateY(-2px); box-shadow: 0 4px 12px rgba(232,149,74,0.2);
+}
+.rank-handle {
+  display: flex; flex-direction: column; gap: 3px; flex-shrink: 0;
+  padding: 2px; cursor: grab; opacity: 0.35; transition: opacity 0.15s;
+}
+.rank-handle:hover { opacity: 0.8; }
+.rank-handle span {
+  display: block; width: 16px; height: 2px;
+  background: var(--ink); border-radius: 1px;
+}
+.rank-badge {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--ink);
+  color: var(--amber); font-size: 0.72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: background 0.15s;
+}
+.rank-emoji { font-size: 1rem; flex-shrink: 0; }
+.rank-label { font-size: 0.88rem; font-weight: 500; flex: 1; }
+.rank-btns { display: flex; flex-direction: column; gap: 2px; margin-left: auto; }
+.rank-btn {
+  width: 24px; height: 19px; border-radius: 4px; border: none;
+  background: var(--paper-dark); color: var(--muted); cursor: pointer;
+  font-size: 0.65rem; transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+}
+.rank-btn:hover { background: var(--ink); color: var(--amber); }
+
+/* inputs */
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.field input {
+  padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 0.93rem; font-family: var(--ff-body); color: var(--ink);
+  background: var(--paper); outline: none; transition: border-color 0.2s;
+}
+.field input:focus { border-color: var(--amber); background: var(--white); }
+.field textarea {
+  padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 0.93rem; font-family: var(--ff-body); color: var(--ink);
+  background: var(--paper); outline: none; transition: border-color 0.2s; width: 100%;
+}
+.field textarea:focus { border-color: var(--amber); background: var(--white); }
+.field select {
+  padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 0.93rem; font-family: var(--ff-body); color: var(--ink);
+  background: var(--paper); outline: none; transition: border-color 0.2s; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7670' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.field select:focus { border-color: var(--amber); background-color: var(--white); }
+.field-section-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin: 14px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* nav */
+.survey-nav { display: flex; justify-content: space-between; align-items: center; }
+.btn-back {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 18px; border-radius: 100px; border: 1.5px solid var(--border);
+  background: none; font-size: 0.85rem; color: var(--muted); cursor: pointer;
+  font-family: var(--ff-body); font-weight: 500; transition: all 0.2s;
+}
+.btn-back:hover { border-color: var(--ink); color: var(--ink); }
+.btn-next {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 26px; border-radius: 100px; border: none;
+  background: var(--ink); color: var(--white); font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; font-family: var(--ff-body); transition: all 0.2s;
+}
+.btn-next:hover { background: var(--ink-soft); transform: translateY(-1px); }
+.btn-finish { background: var(--amber); color: var(--ink); }
+.btn-finish:hover { background: var(--amber-light); }
+
+/* ════════════════════ LOADING ════════════════════ */
+.loading-shell { max-width: 440px; margin: 0 auto; padding: 5rem 2rem; text-align: center; }
+.load-orb {
+  width: 88px; height: 88px; border-radius: 50%; background: var(--ink);
+  margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center;
+  animation: throb 2s ease-in-out infinite;
+}
+@keyframes throb { 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,149,74,0.3)} 50%{transform:scale(1.06);box-shadow:0 0 0 16px rgba(232,149,74,0)} }
+.load-title { font-family: var(--ff-display); font-size: 1.6rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.load-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+.load-steps { list-style: none; text-align: left; display: inline-block; }
+.load-step { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 0.85rem; color: var(--muted-light); }
+.load-step.active { color: var(--ink); font-weight: 500; }
+.load-step.done { color: var(--sage); }
+.spin { width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.75s linear infinite; flex-shrink: 0; }
+.dot-placeholder { width: 14px; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ════════════════════ RESULTS ════════════════════ */
+.results-shell { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.results-header { margin-bottom: 2rem; }
+.results-header h2 { font-family: var(--ff-display); font-size: 2rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.results-header p { font-size: 0.85rem; color: var(--muted); }
+
+.match-list { display: flex; flex-direction: column; gap: 12px; }
+.match-card {
+  background: var(--white); border-radius: var(--radius-lg); border: 1.5px solid var(--border);
+  overflow: hidden; transition: all 0.2s; cursor: default;
+}
+.match-card:hover { border-color: var(--amber-light); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.match-card.best { border-color: var(--amber); }
+.match-ribbon { padding: 5px 16px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.match-ribbon.safety { background: var(--sage-light); color: var(--sage); }
+.match-ribbon.target { background: var(--sky-light); color: var(--sky); }
+.match-ribbon.reach { background: var(--coral-light); color: var(--coral); }
+.match-ribbon.best-tag { background: var(--amber-pale); color: var(--amber); }
+.match-body { padding: 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+.match-info { flex: 1; }
+.match-name { font-family: var(--ff-display); font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.match-loc { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
+.match-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.match-tag { font-size: 0.7rem; font-weight: 500; padding: 3px 10px; border-radius: 100px; background: var(--paper-dark); color: var(--ink-soft); }
+.match-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.match-meta-item { font-size: 0.76rem; color: var(--muted); }
+.match-meta-item strong { color: var(--ink); font-weight: 600; }
+.match-score-wrap { flex-shrink: 0; }
+
+.pro-nudge {
+  margin-top: 2rem; background: var(--ink); border-radius: var(--radius-lg);
+  padding: 2rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.pro-nudge-text h3 { font-family: var(--ff-display); font-size: 1.2rem; color: #fff; margin-bottom: 4px; }
+.pro-nudge-text p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.btn-pro-unlock {
+  flex-shrink: 0; background: var(--amber); color: var(--ink); border: none;
+  padding: 11px 22px; border-radius: 100px; font-weight: 700; font-size: 0.88rem;
+  cursor: pointer; font-family: var(--ff-body); transition: all 0.2s; white-space: nowrap;
+}
+.btn-pro-unlock:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+/* ════════════════════ PRO UPSELL ════════════════════ */
+.pro-upsell-shell { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.pro-hero {
+  background: var(--ink); border-radius: var(--radius-lg); padding: 2.5rem 2rem;
+  margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+}
+.pro-hero h2 { font-family: var(--ff-display); font-size: 1.8rem; color: #fff; margin-bottom: 6px; }
+.pro-hero h2 em { color: var(--amber); font-style: italic; font-weight: 300; }
+.pro-hero p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.55; max-width: 380px; }
+.pro-price-col { text-align: center; flex-shrink: 0; }
+.pro-price-col .price { font-family: var(--ff-display); font-size: 2.4rem; color: var(--amber); font-weight: 700; line-height: 1; }
+.pro-price-col .per { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.pro-price-col .btn-unlock {
+  margin-top: 10px; display: block; background: var(--amber); color: var(--ink);
+  border: none; padding: 10px 20px; border-radius: 100px; font-weight: 700;
+  font-size: 0.88rem; cursor: pointer; font-family: var(--ff-body); transition: all 0.2s;
+}
+.pro-price-col .btn-unlock:hover { background: var(--amber-light); }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.feat-card {
+  background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border);
+  padding: 1.4rem; position: relative; transition: all 0.2s;
+}
+.feat-card:hover { border-color: var(--amber-light); }
+.feat-lock { position: absolute; top: 10px; right: 10px; font-size: 0.7rem; background: var(--amber-pale); color: var(--amber); padding: 2px 8px; border-radius: 100px; font-weight: 600; }
+.feat-icon { font-size: 1.5rem; margin-bottom: 8px; }
+.feat-card h4 { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.feat-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+/* ════════════════════ PRO CONTENT ════════════════════ */
+.pro-content-shell { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.pro-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--amber); color: var(--ink); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase; padding: 4px 10px;
+  border-radius: 100px; margin-bottom: 0.8rem;
+}
+.pro-page-title { font-family: var(--ff-display); font-size: 1.9rem; font-weight: 600; color: var(--ink); margin-bottom: 1.5rem; }
+.tab-bar { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab {
+  padding: 8px 18px; border-radius: 100px; border: 1.5px solid var(--border);
+  background: var(--paper); color: var(--muted); font-size: 0.83rem; font-weight: 500;
+  cursor: pointer; font-family: var(--ff-body); transition: all 0.2s;
+}
+.tab:hover { border-color: var(--amber-light); color: var(--ink); }
+.tab.active { background: var(--ink); border-color: var(--ink); color: var(--amber); font-weight: 600; }
+
+/* chat */
+.chat-box { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
+.chat-topbar { background: var(--ink); padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+.chat-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--amber); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: var(--ink); flex-shrink: 0; }
+.chat-head-text .title { color: #fff; font-weight: 600; font-size: 0.9rem; }
+.chat-head-text .sub { color: rgba(255,255,255,0.45); font-size: 0.72rem; }
+.chat-messages { padding: 1.4rem; min-height: 280px; max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.bubble-row { display: flex; }
+.bubble-row.user { justify-content: flex-end; }
+.bubble {
+  max-width: 78%; padding: 10px 14px; border-radius: 16px;
+  font-size: 0.84rem; line-height: 1.55;
+}
+.bubble.ai { background: var(--paper-dark); color: var(--ink); border-bottom-left-radius: 4px; }
+.bubble.user { background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+.bubble-meta { font-size: 0.65rem; color: var(--muted-light); margin-top: 3px; padding: 0 2px; }
+.bubble-row.user .bubble-meta { text-align: right; }
+.chat-input-row { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; gap: 8px; }
+.chat-input {
+  flex: 1; padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 100px;
+  font-size: 0.85rem; font-family: var(--ff-body); color: var(--ink); background: var(--paper);
+  outline: none; transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: var(--amber); background: var(--white); }
+.chat-send {
+  background: var(--ink); border: none; border-radius: 100px; padding: 9px 18px;
+  color: var(--amber); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  font-family: var(--ff-body); transition: all 0.2s; white-space: nowrap;
+}
+.chat-send:hover { background: var(--ink-soft); }
+.chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+.typing-dots span { display: inline-block; animation: dot-blink 1.2s infinite; opacity: 0; }
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot-blink { 40%{opacity:1} }
+
+/* activities */
+.acts-intro { font-size: 0.85rem; color: var(--muted); line-height: 1.55; margin-bottom: 1.5rem; max-width: 600px; }
+.acts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.act-card { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 1.2rem; transition: border-color 0.2s; }
+.act-card:hover { border-color: var(--amber-light); }
+.act-impact { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 7px; }
+.act-impact.hi { color: var(--coral); }
+.act-impact.med { color: #b5791f; }
+.act-impact.lo { color: var(--sage); }
+.act-title { font-weight: 600; font-size: 0.9rem; color: var(--ink); margin-bottom: 4px; }
+.act-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+.act-when { font-size: 0.7rem; color: var(--amber); font-weight: 600; margin-top: 7px; display: flex; align-items: center; gap: 4px; }
+
+@media (max-width: 620px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .pro-hero { grid-template-columns: 1fr; }
+  .match-body { flex-direction: column; }
+  .hero-stats { gap: 1.5rem; }
+  .topbar { padding: 0 1rem; }
+  .nav-pills { gap: 2px; }
+  .nav-pill { padding: 4px 8px; font-size: 0.68rem; }
+  .nav-divider { display: none; }
+  .brand { font-size: 1rem; }
+}
+
+/* ── Dream School ── */
+.dream-shell { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.dream-header { margin-bottom: 2rem; }
+.dream-search-card {
+  background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border);
+  padding: 1.75rem; box-shadow: var(--shadow); margin-bottom: 1rem;
+}
+.dream-dropdown {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 50;
+  background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); max-height: 260px; overflow-y: auto;
+}
+.dream-dropdown-item {
+  padding: 10px 14px; font-size: 0.87rem; cursor: pointer; transition: background 0.12s;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.dream-dropdown-item:hover { background: var(--amber-pale); }
+.dream-dropdown-item .dd-accept { font-size: 0.72rem; color: var(--muted-light); }
+.dream-school-banner {
+  background: var(--ink); border-radius: var(--radius-lg); padding: 2rem 2rem 1.75rem;
+  margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap;
+}
+.dream-banner-info { flex: 1; min-width: 200px; }
+.dream-banner-name { font-family: var(--ff-display); font-size: 1.6rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.dream-banner-loc { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-bottom: 1rem; }
+.dream-chance-ring { flex-shrink: 0; }
+.dream-verdict {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: 100px; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.dream-verdict.strong { background: rgba(74,124,89,0.25); color: #7edba1; }
+.dream-verdict.possible { background: rgba(232,149,74,0.2); color: var(--amber-light); }
+.dream-verdict.reach { background: rgba(201,92,74,0.2); color: #f4917c; }
+.dream-verdict.longshot { background: rgba(100,80,180,0.2); color: #b8a8ff; }
+.dream-breakdown {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px;
+  margin-bottom: 1rem;
+}
+.dream-factor {
+  background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 1rem 1.1rem;
+  transition: border-color 0.2s;
+}
+.dream-factor:hover { border-color: var(--amber-light); }
+.dream-factor-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 6px; }
+.dream-factor-val { font-family: var(--ff-display); font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.dream-factor-note { font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
+.dream-factor-bar { height: 4px; background: var(--paper-dark); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.dream-factor-fill { height: 100%; border-radius: 2px; transition: width 0.7s ease; }
+.dream-cta-row {
+  background: var(--amber-pale); border: 1px solid var(--amber); border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.dream-cta-text h3 { font-family: var(--ff-display); font-size: 1.1rem; color: var(--ink); margin-bottom: 3px; }
+.dream-cta-text p { font-size: 0.8rem; color: var(--muted); line-height: 1.45; max-width: 400px; }
+.dream-cta-btns { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+.dream-cta-btn {
+  padding: 9px 18px; border-radius: 100px; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; font-family: var(--ff-body); transition: all 0.2s; border: none;
+}
+.dream-cta-btn.primary { background: var(--ink); color: var(--amber); }
+.dream-cta-btn.primary:hover { background: var(--ink-soft); }
+.dream-cta-btn.secondary { background: none; border: 1.5px solid var(--border); color: var(--ink); }
+.dream-cta-btn.secondary:hover { border-color: var(--ink); }
+
+/* ── College Decision Helper ── */
+.decide-shell { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.decide-header { margin-bottom: 2rem; }
+.decide-form-card {
+  background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border);
+  padding: 2rem; box-shadow: var(--shadow);
+}
+.decide-school-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.decide-school-row {
+  display: flex; gap: 8px; align-items: center;
+}
+.decide-school-row input { flex: 1; }
+.decide-school-row .decide-notes { flex: 1.4; }
+.decide-remove {
+  background: none; border: none; color: var(--muted-light); cursor: pointer;
+  font-size: 1.1rem; padding: 0 4px; transition: color 0.15s; flex-shrink: 0;
+}
+.decide-remove:hover { color: var(--coral); }
+.decide-result-card {
+  background: var(--white); border-radius: var(--radius-lg); border: 1.5px solid var(--border);
+  padding: 2rem; box-shadow: var(--shadow);
+}
+.decide-winner {
+  background: var(--ink); border-radius: var(--radius-lg); padding: 1.75rem 2rem;
+  margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.decide-winner-text h3 { font-family: var(--ff-display); font-size: 1.5rem; color: var(--amber); margin-bottom: 4px; }
+.decide-winner-text p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+.decide-trophy { font-size: 2.5rem; flex-shrink: 0; }
+.decide-analysis { font-size: 0.88rem; color: var(--ink); line-height: 1.7; white-space: pre-wrap; }
+.decide-analysis strong { font-weight: 600; }
+.decide-restart {
+  margin-top: 1.5rem; display: flex; justify-content: center;
+}
+.decide-typing { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.85rem; padding: 1rem 0; }
+
+@media (max-width: 600px) {
+  .decide-school-row { flex-direction: column; align-items: stretch; }
+}
+.act-entry-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.act-entry-card {
+  background: var(--paper); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; position: relative; transition: border-color 0.2s;
+}
+.act-entry-card:hover { border-color: var(--amber-light); }
+.act-entry-card.scored { border-color: var(--amber); }
+.act-entry-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.act-entry-num {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--ink);
+  color: var(--amber); font-size: 0.68rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.act-entry-title { font-size: 0.85rem; font-weight: 600; color: var(--ink); flex: 1; }
+.act-remove-btn {
+  background: none; border: none; color: var(--muted-light); cursor: pointer;
+  font-size: 1rem; line-height: 1; padding: 0 2px; transition: color 0.15s;
+}
+.act-remove-btn:hover { color: var(--coral); }
+.act-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.act-fields .field-full { grid-column: 1 / -1; }
+.act-score-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--amber-pale); border: 1px solid var(--amber);
+  border-radius: 100px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; color: var(--ink);
+  margin-top: 6px;
+}
+.act-score-reason { font-size: 0.72rem; color: var(--muted); margin-top: 4px; font-style: italic; line-height: 1.4; }
+.add-act-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: var(--paper); border: 1.5px dashed var(--border-dark); border-radius: var(--radius);
+  padding: 12px 16px; font-size: 0.85rem; color: var(--muted); cursor: pointer;
+  font-family: var(--ff-body); transition: all 0.2s; justify-content: center; font-weight: 500;
+}
+.add-act-btn:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-pale); }
+.score-bar-wrap { margin-top: 8px; }
+.score-bar-track { height: 5px; background: var(--paper-dark); border-radius: 3px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+</style>
+</head>
+<body>
+<style>.page:not(.active){display:none!important}</style>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand" onclick="goPage('landing')">Campus<span>Compass</span></div>
+  <div class="nav-pills">
+    <button class="nav-pill active" id="pill-landing" onclick="goPage('landing')">Home</button>
+    <button class="nav-pill" id="pill-results" style="display:none" onclick="goPage('results')">My Matches</button>
+    <button class="nav-pill" id="pill-dream" style="display:none" onclick="goPage('dream')">🌟 Dream School</button>
+    <button class="nav-pill nav-pill-decide" id="pill-decide" onclick="goPage('decide')">🎓 I Got In</button>
+    <button class="nav-pill pro-pill" id="pill-pro" onclick="S.proUnlocked ? goPage('pro-content') : goPage('pro-upsell')">CollegePro ✦</button>
+    <div class="nav-divider"></div>
+    <button class="nav-pill nav-pill-cta" onclick="goPage('survey'); initSurvey()">Find My College →</button>
+  </div>
+</div>
+<div class="progress-track"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+
+<!-- LANDING PAGE -->
+<div class="page active" id="page-landing">
+  <div class="hero">
+    <div class="hero-eyebrow">✦ Free College Matching Tool</div>
+    <h1>Find your <em>perfect</em><br>college match</h1>
+    <p>A 5-minute survey that weighs your budget, campus vibe, stats, and goals to surface colleges where you'll actually thrive.</p>
+    <button class="btn-primary" onclick="goPage('survey'); initSurvey()">
+      Start My Search
+      <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">4,000+</div><div class="lbl">Colleges in database</div></div>
+      <div class="hero-stat"><div class="num">5 min</div><div class="lbl">To get your list</div></div>
+      <div class="hero-stat"><div class="num">3 tiers</div><div class="lbl">Safety · Target · Reach</div></div>
+    </div>
+  </div>
+  <div class="how-section">
+    <div class="section-title">How it works</div>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">1</div><div class="how-icon">💸</div><h3>Budget & school type</h3><p>Tell us your annual budget, whether you want public or private, in-state or out.</p></div>
+      <div class="how-card"><div class="how-num">2</div><div class="how-icon">🎯</div><h3>Campus priorities</h3><p>Rank what matters — academics, Greek life, clubs, sports, city access, diversity.</p></div>
+      <div class="how-card"><div class="how-num">3</div><div class="how-icon">📊</div><h3>Your stats</h3><p>GPA, test scores, AP courses, and extracurriculars paint your full picture.</p></div>
+      <div class="how-card"><div class="how-num">4</div><div class="how-icon">🎓</div><h3>Get matched</h3><p>Receive a personalized list of safety, target, and reach schools that fit you.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SURVEY PAGE -->
+<div class="page" id="page-survey">
+  <div class="survey-shell">
+    <div class="steps-row" id="stepsRow"></div>
+    <div id="surveyContent"></div>
+  </div>
+</div>
+
+<!-- LOADING PAGE -->
+<div class="page" id="page-loading">
+  <div class="loading-shell">
+    <div class="load-orb">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+        <circle cx="19" cy="19" r="15" stroke="#e8954a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 8"/>
+        <path d="M12 19l5 5 9-9" stroke="#e8954a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="load-title">Analyzing your profile…</div>
+    <div class="load-sub">Matching you against thousands of colleges</div>
+    <ul class="load-steps">
+      <li class="load-step active" id="ls0"><div class="spin"></div>Reading your academic stats</li>
+      <li class="load-step" id="ls1"><div class="dot-placeholder"></div>Scoring your activities with AI</li>
+      <li class="load-step" id="ls2"><div class="dot-placeholder"></div>Scoring campus preferences</li>
+      <li class="load-step" id="ls3"><div class="dot-placeholder"></div>Calculating admit probabilities</li>
+      <li class="load-step" id="ls4"><div class="dot-placeholder"></div>Building your personalized list</li>
+    </ul>
+  </div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div class="page" id="page-results">
+  <div class="results-shell">
+    <div class="results-header">
+      <h2>Your college matches</h2>
+      <p id="resultsSubtitle">—</p>
+    </div>
+    <div class="match-list" id="matchList"></div>
+    <div style="margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+      <div class="pro-nudge" style="margin-top:0">
+        <div class="pro-nudge-text">
+          <h3>Want to crack a reach school?</h3>
+          <p>CollegePro unlocks AI essay coaching, UC PIQ help, and a personalized activity roadmap.</p>
+        </div>
+        <button class="btn-pro-unlock" onclick="unlockPro()">CollegePro ✦</button>
+      </div>
+      <div style="background:var(--ink);border-radius:var(--radius-lg);padding:1.5rem 1.75rem;display:flex;flex-direction:column;justify-content:space-between;gap:0.8rem;">
+        <div>
+          <div style="font-family:var(--ff-display);font-size:1.1rem;color:#fff;margin-bottom:3px">🌟 Check your dream school</div>
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.5">Get an honest admissions probability for any specific college you have your eye on.</p>
+        </div>
+        <button class="btn-pro-unlock" style="align-self:flex-start" onclick="goPage('dream')">Analyze My Chances</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DREAM SCHOOL PAGE -->
+<div class="page" id="page-dream">
+  <div class="dream-shell">
+    <div class="dream-header">
+      <div class="pro-badge" style="margin-bottom:0.6rem">🌟 Dream School Analyzer</div>
+      <h2 style="font-family:var(--ff-display);font-size:2rem;font-weight:600;color:var(--ink);margin-bottom:0.4rem">What are your real chances?</h2>
+      <p style="font-size:0.88rem;color:var(--muted);max-width:560px;line-height:1.6">Pick any college and we'll give you an honest admissions probability, a breakdown of every factor, and a direct link to CollegePro tools to improve your shot.</p>
+    </div>
+    <div class="dream-search-card">
+      <div class="field-section-label" style="margin-top:0;margin-bottom:8px">Search for your dream school</div>
+      <div style="position:relative;margin-bottom:18px;">
+        <input class="text-input" id="dreamSearchInput" placeholder="Type any college name…"
+          oninput="filterDreamSchools(this.value)" autocomplete="off"
+          style="padding-left:2.4rem;">
+        <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:0.9rem;pointer-events:none">🔍</span>
+        <div class="dream-dropdown" id="dreamDropdown" style="display:none;"></div>
+      </div>
+      <div class="field-section-label" style="margin-bottom:8px">Popular dream schools</div>
+      <div class="chips-wrap" id="dreamPopularChips"></div>
+    </div>
+    <div id="dreamResultPanel" style="display:none;margin-top:1.5rem;"></div>
+  </div>
+</div>
+
+<!-- COLLEGE DECISION HELPER PAGE -->
+<div class="page" id="page-decide">
+  <div class="decide-shell">
+    <div class="decide-header">
+      <div class="pro-badge" style="margin-bottom:0.6rem">🎓 College Decision Helper</div>
+      <h2 style="font-family:var(--ff-display);font-size:2rem;font-weight:600;color:var(--ink);margin-bottom:0.4rem">Got your acceptances — now what?</h2>
+      <p style="font-size:0.88rem;color:var(--muted);max-width:580px;line-height:1.6">For seniors who've been admitted to multiple schools and need help choosing. Tell us your options and what matters to you, and our AI will give you a thoughtful, honest recommendation.</p>
+    </div>
+
+    <div class="decide-form-card" id="decideForm">
+      <div class="field-section-label" style="margin-top:0">Which schools are you deciding between?</div>
+      <div class="q-sub" style="margin-top:4px;margin-bottom:12px">Add up to 6 schools you've been accepted to. Add notes like scholarship amounts or your gut feeling.</div>
+      <div id="decideSchoolList" class="decide-school-list"></div>
+      <button class="add-act-btn" id="decideAddBtn" onclick="addDecideSchool()" style="margin-bottom:20px">+ Add a school</button>
+
+      <div style="border-top:1px solid var(--border);padding-top:18px;margin-top:4px">
+        <div class="field-section-label" style="margin-top:0">What matters most to you right now?</div>
+        <div class="q-sub" style="margin-top:4px;margin-bottom:12px">Select everything that applies — be honest with yourself.</div>
+        <div class="chips-wrap" style="margin-bottom:16px" id="decideWantsChips"></div>
+
+        <div class="field" style="margin-bottom:16px">
+          <label>Tell us more about your situation <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(optional but really helps)</span></label>
+          <textarea class="text-input" rows="3" id="decideContext"
+            placeholder="e.g. I'm leaning toward UCLA because of the location but NYU gave me more aid. I'm pre-med and care about research. My parents want me to stay closer to home. I visited both and loved the vibe at USC more…"
+            style="resize:vertical;line-height:1.55;width:100%"></textarea>
+        </div>
+
+        <button class="btn-next btn-finish" onclick="runDecisionHelper()" id="decideRunBtn" style="width:100%;justify-content:center;font-size:1rem;padding:14px">
+          Get My Recommendation →
+        </button>
+      </div>
+    </div>
+
+    <div id="decideResultPanel" style="display:none;margin-top:1.5rem;"></div>
+  </div>
+</div>
+
+<!-- PRO UPSELL PAGE -->
+<div class="page" id="page-pro-upsell">
+  <div class="pro-upsell-shell">
+    <div class="pro-hero">
+      <div>
+        <h2>Introducing <em>CollegePro</em></h2>
+        <p>Premium AI tools built for the student who wants to stretch — essay coaching, PIQ wizard, reach-school roadmaps, and more.</p>
+      </div>
+      <div class="pro-price-col">
+        <div class="price">$9</div>
+        <div class="per">one-time purchase · lifetime access</div>
+        <button class="btn-unlock" onclick="unlockPro()">Get CollegePro — $9</button>
+        <div style="margin-top:10px;text-align:center">
+          <button onclick="activatePro()" style="background:none;border:none;color:rgba(255,255,255,0.4);font-size:0.72rem;cursor:pointer;font-family:var(--ff-body);text-decoration:underline;">Already purchased? Click here</button>
+        </div>
+      </div>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-lock">PRO</div><div class="feat-icon">✍️</div><h4>Essay Coach</h4><p>Paste your Common App essay and get detailed AI feedback on structure, voice, and impact.</p></div>
+      <div class="feat-card"><div class="feat-lock">PRO</div><div class="feat-icon">📝</div><h4>PIQ Wizard</h4><p>UC-specific Personal Insight Question coaching — pick the right prompts and craft standout answers.</p></div>
+      <div class="feat-card"><div class="feat-lock">PRO</div><div class="feat-icon">🏆</div><h4>Reach School Roadmap</h4><p>Pick any dream school and get a strategic plan: what to do, take, and accomplish before you apply.</p></div>
+      <div class="feat-card"><div class="feat-lock">PRO</div><div class="feat-icon">🏫</div><h4>Supplemental Essays</h4><p>School-specific coaching for "Why us?", roommate essays, diversity supplements, and any other college-specific prompts.</p></div>
+      <div class="feat-card"><div class="feat-lock">PRO</div><div class="feat-icon">📋</div><h4>Activity Builder</h4><p>Ranked list of high-impact extracurriculars tailored to your target schools and intended major.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRO CONTENT PAGE (unlocked) -->
+<div class="page" id="page-pro-content">
+  <div class="pro-content-shell">
+    <div class="pro-badge">✦ CollegePro</div>
+    <div class="pro-page-title">Your premium toolkit</div>
+    <div class="tab-bar">
+      <button class="tab active" onclick="switchTab('essay', this)">Essay Coach</button>
+      <button class="tab" onclick="switchTab('supplemental', this)">Supplemental Essays</button>
+      <button class="tab" onclick="switchTab('piq', this)">PIQ Wizard</button>
+      <button class="tab" onclick="switchTab('roadmap', this)">Reach Roadmap</button>
+      <button class="tab" onclick="switchTab('activities', this)">Activity Builder</button>
+    </div>
+    <div id="proTabBody"></div>
+  </div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────
+   APP STATE
+───────────────────────────────────────────── */
+const S = {
+  page: 'landing',
+  step: 0,
+  answers: {},
+  matches: [],
+  proUnlocked: false,
+  activeProTab: 'essay',
+  chatHistory: { essay: [], supplemental: [], piq: [], roadmap: [] },
+  supplementalCollege: '',
+};
+
+const STEPS = [
+  { id: 'cost',     label: 'Cost & Aid' },
+  { id: 'type',     label: 'School Type' },
+  { id: 'vibe',     label: 'Campus Life' },
+  { id: 'stats',    label: 'Your Stats' },
+  { id: 'xtra',     label: 'Activities' },
+  { id: 'aboutyou', label: 'About You' },
+];
+
+/* ─────────────────────────────────────────────
+   ROUTING
+───────────────────────────────────────────── */
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + id);
+  if (pageEl) pageEl.classList.add('active');
+  S.page = id;
+
+  // nav pills — highlight the right one
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  // Map page ids to pill ids
+  const pillMap = {
+    'landing': 'pill-landing',
+    'results': 'pill-results',
+    'dream':   'pill-dream',
+    'decide':  'pill-decide',
+    'pro-upsell':   'pill-pro',
+    'pro-content':  'pill-pro',
+  };
+  const activePillId = pillMap[id];
+  if (activePillId) document.getElementById(activePillId)?.classList.add('active');
+
+  // Init decision helper when navigating to that page
+  if (id === 'decide') initDecisionHelper();
+
+  // progress
+  const pct = id === 'survey' ? Math.round((S.step / STEPS.length) * 100)
+    : (id === 'results' || id === 'pro-content' || id === 'dream' || id === 'decide') ? 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+
+  window.scrollTo(0, 0);
+}
+
+/* ─────────────────────────────────────────────
+   SURVEY
+───────────────────────────────────────────── */
+function initSurvey() {
+  S.step = 0;
+  renderStep();
+}
+
+function renderStep() {
+  renderStepNodes();
+  const el = document.getElementById('surveyContent');
+  el.innerHTML = buildStepHTML(STEPS[S.step].id);
+  document.getElementById('progressBar').style.width = Math.round(((S.step) / STEPS.length) * 100) + '%';
+  // Wire up drag-and-drop if we're on the vibe step
+  if (STEPS[S.step].id === 'vibe') requestAnimationFrame(initRankDrag);
+}
+
+function renderStepNodes() {
+  const row = document.getElementById('stepsRow');
+  row.innerHTML = STEPS.map((s, i) => {
+    const cls = i < S.step ? 'done' : i === S.step ? 'current' : '';
+    const connCls = i < S.step ? 'done' : '';
+    const label = i < S.step ? '✓' : i + 1;
+    return (i < STEPS.length - 1)
+      ? `<div class="step-node ${cls}">${label}</div><div class="step-connector ${connCls}"></div>`
+      : `<div class="step-node ${cls}">${label}</div>`;
+  }).join('');
+}
+
+function buildStepHTML(id) {
+  const a = S.answers;
+  let inner = '';
+
+  if (id === 'cost') {
+    const bv = a.budget || 35;
+    // All 50 states + DC for the dropdown
+    const states = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming','Washington D.C.','International / Outside US'];
+    inner = `
+      <div class="q-tag">Step 1 — Cost & Aid</div>
+      <div class="q-title">Let's start with where you're from</div>
+      <div class="q-sub">Your home state determines in-state tuition eligibility and helps us find the right schools for you.</div>
+      <div class="field" style="margin-bottom:18px">
+        <label>Your home state</label>
+        <select class="text-input" id="homeStateSelect" onchange="S.answers.homeState=this.value" style="cursor:pointer">
+          <option value="">— Select your state —</option>
+          ${states.map(s => `<option value="${s}"${a.homeState===s?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:18px;margin-top:4px">
+        <div class="q-title" style="font-size:1.1rem;margin-bottom:4px">What's your annual college budget?</div>
+        <div class="q-sub">Include tuition, room, board, and fees. We'll factor financial aid into recommendations.</div>
+        <div class="range-wrap">
+          <div class="range-labels"><span>$10k</span><span>$37k</span><span>$65k+</span></div>
+          <input type="range" min="10" max="65" step="5" value="${bv}" id="budgetRange"
+            oninput="S.answers.budget=+this.value; document.getElementById('budgetDisplay').textContent='$'+this.value+'k / year'">
+          <div class="range-val" id="budgetDisplay">$${bv}k / year</div>
+        </div>
+        <div class="field-section-label" style="margin-top:1.4rem">Open to student loans?</div>
+        <div class="chips-wrap">${chips('loans', ['No loans', 'Some is fine', 'Whatever it takes'], true)}</div>
+        <div class="field-section-label">Financial aid?</div>
+        <div class="chips-wrap">${chips('aid', ['Need-based', 'Merit scholarships', 'Probably not', 'Not sure'], true)}</div>
+      </div>`;
+  }
+
+  else if (id === 'type') {
+    inner = `
+      <div class="q-tag">Step 2 — School Type</div>
+      <div class="q-title">What kind of school are you looking for?</div>
+      <div class="q-sub">Select all that interest you.</div>
+      <div class="chips-wrap" style="margin-bottom:14px">${chips('types', ['Public in-state', 'Public out-of-state', 'Private university', 'Liberal arts college', 'Community → transfer', 'HBCU', 'Tech-focused'], false)}</div>
+      <div class="field-section-label">Preferred region?</div>
+      <div class="chips-wrap" style="margin-bottom:14px">${chips('region', ['Northeast', 'Southeast', 'Midwest', 'Southwest', 'West Coast', 'Mountain West', 'No preference'], false)}</div>
+      <div class="field-section-label">Campus size?</div>
+      <div class="chips-wrap">${chips('size', ['Small (<5k)', 'Medium (5–15k)', 'Large (15–30k)', 'Huge (30k+)', 'No preference'], true)}</div>`;
+  }
+
+  else if (id === 'vibe') {
+    const items = a.priorities || [
+      { e: '📚', t: 'Strong academics & research' },
+      { e: '🎉', t: 'Greek life & social scene' },
+      { e: '🤝', t: 'Clubs & student orgs' },
+      { e: '🏟️', t: 'Division I sports' },
+      { e: '🌎', t: 'Diversity & inclusion' },
+      { e: '💼', t: 'Career & internship network' },
+      { e: '🏙️', t: 'City / urban setting' },
+      { e: '🔬', t: 'Research opportunities' },
+    ];
+    a.priorities = items;
+    inner = `
+      <div class="q-tag">Step 3 — Campus Life</div>
+      <div class="q-title">What matters most to you in college?</div>
+      <div class="q-sub">Drag to reorder, or use the arrows. Most important at the top — your top 3 drive the match algorithm.</div>
+      <div class="rank-list" id="rankList">${items.map((item, i) => `
+        <div class="rank-item" draggable="true" data-idx="${i}" id="rankItem${i}">
+          <div class="rank-handle"><span></span><span></span><span></span></div>
+          <div class="rank-badge">${i + 1}</div>
+          <div class="rank-emoji">${item.e}</div>
+          <div class="rank-label">${item.t}</div>
+          <div class="rank-btns">
+            <button class="rank-btn" onclick="moveRank(${i}, -1)">▲</button>
+            <button class="rank-btn" onclick="moveRank(${i}, 1)">▼</button>
+          </div>
+        </div>`).join('')}
+      </div>`;
+  }
+
+  else if (id === 'stats') {
+    const apVal = a.ap || '';
+    const showApList = apVal && apVal !== '0–2';
+    inner = `
+      <div class="q-tag">Step 4 — Your Academic Profile</div>
+      <div class="q-title">Tell us about your GPA and test scores</div>
+      <div class="q-sub">Be accurate — this lets us surface realistic matches at every selectivity level.</div>
+      <div class="field-grid">
+        <div class="field"><label>Unweighted GPA (0–4.0)</label><input type="number" min="0" max="4" step="0.01" placeholder="e.g. 3.7" value="${a.gpa || ''}" oninput="S.answers.gpa=this.value"></div>
+        <div class="field"><label>Weighted GPA (if known)</label><input type="number" min="0" max="5" step="0.01" placeholder="e.g. 4.2" value="${a.wgpa || ''}" oninput="S.answers.wgpa=this.value"></div>
+        <div class="field"><label>SAT Score (400–1600)</label><input type="number" min="400" max="1600" step="10" placeholder="e.g. 1280" value="${a.sat || ''}" oninput="S.answers.sat=this.value"></div>
+        <div class="field"><label>ACT Composite (1–36)</label><input type="number" min="1" max="36" placeholder="e.g. 28" value="${a.act || ''}" oninput="S.answers.act=this.value"></div>
+      </div>
+      <div class="field-section-label">Class rank (optional)</div>
+      <div class="chips-wrap" style="margin-bottom:14px">${chips('rank', ['Top 5%', 'Top 10%', 'Top 25%', 'Top 50%', 'Not ranked'], true)}</div>
+      <div class="field-section-label">AP / IB courses taken or planned</div>
+      <div class="chips-wrap" style="margin-bottom:14px" id="apChips">${chips('ap', ['0–2', '3–5', '6–9', '10+'], true)}</div>
+      <div id="apListWrap" style="display:${showApList ? 'block' : 'none'}">
+        <div class="field-section-label" style="color:var(--amber)">Which AP / IB courses? <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(helps us match you more precisely)</span></div>
+        <div class="chips-wrap" style="margin-bottom:10px">${chips('apCourses', [
+          /* ── AP: Math & Computer Science ── */
+          'AP Calculus AB','AP Calculus BC','AP Statistics','AP Precalculus',
+          'AP Computer Science A','AP Computer Science Principles',
+          /* ── AP: Sciences ── */
+          'AP Physics 1','AP Physics 2','AP Physics C: Mechanics','AP Physics C: E&M',
+          'AP Chemistry','AP Biology','AP Environmental Science',
+          /* ── AP: History & Social Studies ── */
+          'AP US History','AP World History: Modern','AP European History',
+          'AP US Government & Politics','AP Comparative Government & Politics',
+          'AP Human Geography','AP Psychology',
+          'AP Macroeconomics','AP Microeconomics',
+          /* ── AP: English ── */
+          'AP English Language & Composition','AP English Literature & Composition',
+          /* ── AP: World Languages ── */
+          'AP Spanish Language','AP Spanish Literature',
+          'AP French Language','AP German Language',
+          'AP Italian Language','AP Japanese Language',
+          'AP Chinese Language','AP Latin',
+          /* ── AP: Arts ── */
+          'AP Art History','AP Music Theory',
+          'AP 2-D Art & Design','AP 3-D Art & Design','AP Drawing',
+          /* ── AP: Capstone ── */
+          'AP Seminar (Capstone)','AP Research (Capstone)',
+          /* ── IB: Diploma Programme — Group 1: Language & Literature ── */
+          'IB HL English A: Language & Literature','IB SL English A: Language & Literature',
+          'IB HL English A: Literature','IB SL English A: Literature',
+          'IB HL Language A (other)','IB SL Language A (other)',
+          /* ── IB: Group 2: Language Acquisition ── */
+          'IB HL Spanish B','IB SL Spanish B',
+          'IB HL French B','IB SL French B',
+          'IB HL Mandarin B','IB SL Mandarin B',
+          'IB HL German B','IB SL German B',
+          'IB HL Japanese B','IB SL Japanese B',
+          'IB HL Language B (other)','IB SL Language B (other)',
+          'IB HL Language ab initio (Spanish)','IB SL Language ab initio (Spanish)',
+          'IB HL Language ab initio (French)','IB SL Language ab initio (French)',
+          'IB HL Language ab initio (other)','IB SL Language ab initio (other)',
+          /* ── IB: Group 3: Individuals & Societies ── */
+          'IB HL History','IB SL History',
+          'IB HL Geography','IB SL Geography',
+          'IB HL Economics','IB SL Economics',
+          'IB HL Psychology','IB SL Psychology',
+          'IB HL Philosophy','IB SL Philosophy',
+          'IB HL Global Politics','IB SL Global Politics',
+          'IB HL Social & Cultural Anthropology','IB SL Social & Cultural Anthropology',
+          'IB HL Business Management','IB SL Business Management',
+          'IB HL Information Technology in a Global Society (ITGS)','IB SL ITGS',
+          'IB HL Environmental Systems & Societies (ESS — interdisciplinary)',
+          /* ── IB: Group 4: Sciences ── */
+          'IB HL Biology','IB SL Biology',
+          'IB HL Chemistry','IB SL Chemistry',
+          'IB HL Physics','IB SL Physics',
+          'IB HL Computer Science','IB SL Computer Science',
+          'IB HL Design Technology','IB SL Design Technology',
+          'IB HL Sports, Exercise & Health Science','IB SL Sports, Exercise & Health Science',
+          /* ── IB: Group 5: Mathematics ── */
+          'IB HL Mathematics: Analysis & Approaches','IB SL Mathematics: Analysis & Approaches',
+          'IB HL Mathematics: Applications & Interpretation','IB SL Mathematics: Applications & Interpretation',
+          /* ── IB: Group 6: The Arts ── */
+          'IB HL Visual Arts','IB SL Visual Arts',
+          'IB HL Music','IB SL Music',
+          'IB HL Theatre','IB SL Theatre',
+          'IB HL Film','IB SL Film',
+          'IB HL Dance','IB SL Dance',
+          /* ── IB: Core Requirements ── */
+          'IB Theory of Knowledge (TOK)',
+          'IB Extended Essay (EE)',
+          'IB Creativity, Activity, Service (CAS)',
+          'IB Full Diploma Candidate'
+        ], false)}</div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:4px">
+        <div class="field-section-label" style="margin-top:0">Community college courses</div>
+        <div class="q-sub" style="margin-top:4px;margin-bottom:10px">Taking college courses while in high school is a strong signal to admissions — even more than AP in some cases.</div>
+        <div class="chips-wrap" style="margin-bottom:10px">${chips('ccTaken', ['Yes, currently enrolled', 'Yes, completed some', 'Planning to', 'No'], true)}</div>
+        <div id="ccCountWrap" style="display:${['Yes, currently enrolled','Yes, completed some','Planning to'].includes(a.ccTaken)?'block':'none'}">
+          <div class="field-section-label" style="color:var(--amber);margin-top:8px">How many college courses total?</div>
+          <div class="chips-wrap">${chips('ccCount', ['1–2','3–5','6–9','10+'], true)}</div>
+        </div>
+      </div>`;
+  }
+
+  else if (id === 'xtra') {
+    // Ensure activity list exists in state
+    if (!S.answers.activityList) S.answers.activityList = [{ name:'', role:'', years:'', context:'' }];
+    const acts = S.answers.activityList;
+
+    const actCards = acts.map((act, i) => `
+      <div class="act-entry-card${act._score ? ' scored' : ''}" id="actCard${i}">
+        <div class="act-entry-header">
+          <div class="act-entry-num">${i + 1}</div>
+          <div class="act-entry-title">${act.name || 'Activity ' + (i + 1)}</div>
+          ${acts.length > 1 ? `<button class="act-remove-btn" onclick="removeActivity(${i})" title="Remove">✕</button>` : ''}
+        </div>
+        <div class="act-fields">
+          <div class="field act-fields-full" style="grid-column:1/-1">
+            <label>Activity name</label>
+            <input class="text-input" type="text" placeholder="e.g. Basketball referee, Cashier at McDonald's, Food bank volunteer…"
+              value="${act.name || ''}"
+              oninput="updateActivity(${i}, 'name', this.value); document.querySelector('#actCard${i} .act-entry-title').textContent = this.value || 'Activity ${i+1}'">
+          </div>
+          <div class="field">
+            <label>Your role / position</label>
+            <input class="text-input" type="text" placeholder="e.g. Head referee, Team lead, Volunteer"
+              value="${act.role || ''}" oninput="updateActivity(${i}, 'role', this.value)">
+          </div>
+          <div class="field">
+            <label>Years involved</label>
+            <input class="text-input" type="text" placeholder="e.g. 2 years, Since 9th grade"
+              value="${act.years || ''}" oninput="updateActivity(${i}, 'years', this.value)">
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label>Tell us more <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(optional but helps the AI score you better)</span></label>
+            <input class="text-input" type="text" placeholder="e.g. Certified by state board, manage 6 refs, promoted to shift manager after 6 months…"
+              value="${act.context || ''}" oninput="updateActivity(${i}, 'context', this.value)">
+          </div>
+        </div>
+        ${act._score ? `
+          <div>
+            <div class="score-bar-wrap">
+              <div class="score-bar-track"><div class="score-bar-fill" style="width:${act._score * 10}%;background:${act._score >= 8 ? 'var(--sage)' : act._score >= 5 ? 'var(--amber)' : 'var(--coral)'}"></div></div>
+            </div>
+            <div class="act-score-badge">
+              ${act._score >= 8 ? '🔥' : act._score >= 5 ? '⭐' : '📌'} ${act._score}/10 admissions strength
+            </div>
+            <div class="act-score-reason">${act._reason || ''}</div>
+          </div>` : ''}
+      </div>`).join('');
+
+    inner = `
+      <div class="q-tag">Step 5 — Extracurriculars & Goals</div>
+      <div class="q-title">Tell us about your activities</div>
+      <div class="q-sub">Write in your own words — anything counts. Our AI will score each one for admissions strength after you submit. Don't undersell yourself; include jobs, family responsibilities, hobbies, everything.</div>
+
+      <div class="act-entry-list" id="actEntryList">${actCards}</div>
+      ${acts.length < 10 ? `<button class="add-act-btn" onclick="addActivity()">+ Add another activity</button>` : ''}
+
+      <div style="border-top:1px solid var(--border);padding-top:18px;margin-top:18px">
+        <div class="field-section-label">Leadership roles or notable awards?</div>
+        <div class="chips-wrap" style="margin-bottom:14px">${chips('leadership', ['Club president / officer','Team captain','Eagle Scout / Gold Award','State-level award','National / intl award','Published work','None yet'], false)}</div>
+        <div class="field-section-label">Intended major area?</div>
+        <div class="chips-wrap" style="margin-bottom:18px">${chips('major', ['STEM / Engineering','Computer Science','Business','Humanities','Arts & Design','Pre-med / Biology','Law / Poli Sci','Education','Psychology','Undecided'], true)}</div>
+        <div style="border-top:1px solid var(--border);padding-top:18px;">
+          <div class="field-section-label" style="color:var(--amber);margin-top:0">How many colleges are you planning to apply to?</div>
+          <div class="q-sub" style="margin-bottom:10px;margin-top:4px">We'll tailor your match list to roughly that number — balanced across safety, target, and reach.</div>
+          <div class="chips-wrap">${chips('applyCount', ['1–3','4–6','7–10','11–15','16–20','20+'], true)}</div>
+        </div>
+      </div>`;
+  }
+
+  else if (id === 'aboutyou') {
+    inner = `
+      <div class="q-tag">Step 6 — About You</div>
+      <div class="q-title">Tell us more about yourself</div>
+      <div class="q-sub">This is your chance to add anything that doesn't fit in the boxes above. The more you share, the better your matches will be. Write naturally — our AI reads this directly.</div>
+
+      <div class="field" style="margin-bottom:18px">
+        <label>What do you want from your college experience? <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(free response)</span></label>
+        <textarea class="text-input" rows="3" placeholder="e.g. I want to be challenged academically but also have a social life. I care a lot about finding a community where I belong. I want to be near a city but also have a real campus feel…"
+          style="resize:vertical;line-height:1.55"
+          oninput="S.answers.wantsFromCollege=this.value">${a.wantsFromCollege||''}</textarea>
+      </div>
+
+      <div class="field" style="margin-bottom:18px">
+        <label>What are your hobbies, passions, or things that define you outside of school? <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(free response)</span></label>
+        <textarea class="text-input" rows="3" placeholder="e.g. I play guitar in a band, love hiking on weekends, obsessed with Formula 1, volunteer at my local animal shelter every Sunday…"
+          style="resize:vertical;line-height:1.55"
+          oninput="S.answers.hobbies=this.value">${a.hobbies||''}</textarea>
+      </div>
+
+      <div class="field" style="margin-bottom:18px">
+        <label>Is there anything specific you need from a college? <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(optional)</span></label>
+        <textarea class="text-input" rows="2" placeholder="e.g. I need to stay within 3 hours of home. I require disability accommodations. I want a school with a strong Muslim student community. I'm first-gen and need strong financial aid…"
+          style="resize:vertical;line-height:1.55"
+          oninput="S.answers.specificNeeds=this.value">${a.specificNeeds||''}</textarea>
+      </div>
+
+      <div class="field-section-label">Anything else that matters to you in picking a college?</div>
+      <div class="chips-wrap" style="margin-bottom:14px">${chips('extraPrefs', [
+        'Strong Greek life',
+        'No Greek life',
+        'Dry campus / substance-free',
+        'LGBTQ+ inclusive campus',
+        'Strong religious community',
+        'Historically Black College (HBCU)',
+        'Hispanic-Serving Institution (HSI)',
+        'Co-ed dorms',
+        'Strong mental health resources',
+        'Division I sports culture',
+        'Strong intramural / club sports',
+        'Vibrant arts & music scene',
+        'Startup & entrepreneurship culture',
+        'Strong study abroad programs',
+        'Close-knit small campus',
+        'Big research university feel',
+        'Warm / sunny weather',
+        'Four seasons',
+        'Near the ocean',
+        'Near mountains',
+        'Urban / walkable city',
+        'Suburban college town',
+        'Quiet / rural setting',
+      ], false)}</div>
+
+      <div class="field-section-label">What's your vibe? Pick the ones that resonate.</div>
+      <div class="chips-wrap">${chips('personalVibe', [
+        'I\'m very driven academically',
+        'I want balance — work hard, play hard',
+        'Social life is really important to me',
+        'I\'m introverted and want a quieter environment',
+        'I want to reinvent myself in college',
+        'I want to stay close to my roots / culture',
+        'I\'m career-focused from day one',
+        'I want to explore and figure myself out',
+        'I\'m entrepreneurial — I want to build things',
+        'I\'m an artist / creative at heart',
+        'I\'m passionate about social justice',
+        'I want to be a big fish in a small pond',
+        'I want to be challenged by the best',
+      ], false)}</div>`;
+  }
+  const isLast = S.step === STEPS.length - 1;
+  return `<div class="q-card">${inner}</div>
+    <div class="survey-nav">
+      ${S.step > 0
+        ? `<button class="btn-back" onclick="stepNav(-1)">← Back</button>`
+        : `<div></div>`}
+      ${isLast
+        ? `<button class="btn-next btn-finish" onclick="submitSurvey()">Find My Matches ✦</button>`
+        : `<button class="btn-next" onclick="stepNav(1)">Continue →</button>`}
+    </div>`;
+}
+
+function chips(key, options, single) {
+  return options.map(opt => {
+    const sel = single
+      ? S.answers[key] === opt
+      : (S.answers[key] || []).includes(opt);
+    const cls = sel ? (single ? 'chip single on' : 'chip on') : 'chip';
+    const fn = single
+      ? `selectOne('${key}', '${opt}', this)`
+      : `toggleMany('${key}', '${opt}', this)`;
+    return `<div class="${cls}" onclick="${fn}">${opt}</div>`;
+  }).join('');
+}
+
+function selectOne(key, val, el) {
+  S.answers[key] = val;
+  el.closest('.chips-wrap').querySelectorAll('.chip').forEach(c => {
+    c.classList.remove('on');
+    c.classList.add('single');
+  });
+  el.classList.add('on');
+  // Show AP course list when AP count > 0–2
+  if (key === 'ap') {
+    const wrap = document.getElementById('apListWrap');
+    if (wrap) wrap.style.display = (val === '0–2') ? 'none' : 'block';
+  }
+  // Show CC count when CC is taken/planned
+  if (key === 'ccTaken') {
+    const wrap = document.getElementById('ccCountWrap');
+    if (wrap) wrap.style.display = (val === 'No') ? 'none' : 'block';
+  }
+}
+
+function toggleMany(key, val, el) {
+  if (!S.answers[key]) S.answers[key] = [];
+  const i = S.answers[key].indexOf(val);
+  if (i > -1) { S.answers[key].splice(i, 1); el.classList.remove('on'); }
+  else { S.answers[key].push(val); el.classList.add('on'); }
+}
+
+function updateActivity(idx, field, val) {
+  if (!S.answers.activityList) S.answers.activityList = [];
+  if (!S.answers.activityList[idx]) S.answers.activityList[idx] = {};
+  S.answers.activityList[idx][field] = val;
+}
+
+function addActivity() {
+  if (!S.answers.activityList) S.answers.activityList = [];
+  if (S.answers.activityList.length >= 10) return;
+  S.answers.activityList.push({ name:'', role:'', years:'', context:'' });
+  renderStep();
+  // Scroll to new card
+  setTimeout(() => {
+    const cards = document.querySelectorAll('.act-entry-card');
+    if (cards.length) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 50);
+}
+
+function removeActivity(idx) {
+  S.answers.activityList.splice(idx, 1);
+  if (S.answers.activityList.length === 0) S.answers.activityList = [{ name:'', role:'', years:'', context:'' }];
+  renderStep();
+}
+
+function moveRank(idx, dir) {
+  const arr = S.answers.priorities;
+  const ni = idx + dir;
+  if (ni < 0 || ni >= arr.length) return;
+  [arr[idx], arr[ni]] = [arr[ni], arr[idx]];
+  renderStep();
+}
+
+/* ── Drag-and-drop for priority ranking ── */
+let dragSrcIdx = null;
+
+function initRankDrag() {
+  const list = document.getElementById('rankList');
+  if (!list) return;
+
+  list.querySelectorAll('.rank-item').forEach(item => {
+    item.addEventListener('dragstart', e => {
+      dragSrcIdx = +item.dataset.idx;
+      item.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', dragSrcIdx);
+    });
+
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging');
+      list.querySelectorAll('.rank-item').forEach(i => i.classList.remove('drag-over'));
+    });
+
+    item.addEventListener('dragover', e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      list.querySelectorAll('.rank-item').forEach(i => i.classList.remove('drag-over'));
+      item.classList.add('drag-over');
+    });
+
+    item.addEventListener('dragleave', () => {
+      item.classList.remove('drag-over');
+    });
+
+    item.addEventListener('drop', e => {
+      e.preventDefault();
+      const targetIdx = +item.dataset.idx;
+      if (dragSrcIdx === null || dragSrcIdx === targetIdx) return;
+
+      const arr = S.answers.priorities;
+      const moved = arr.splice(dragSrcIdx, 1)[0];
+      arr.splice(targetIdx, 0, moved);
+      dragSrcIdx = null;
+      renderStep();
+      // Re-init drag after re-render
+      requestAnimationFrame(initRankDrag);
+    });
+  });
+
+  // Touch support for mobile
+  let touchDragIdx = null;
+  let touchClone = null;
+
+  list.querySelectorAll('.rank-item').forEach(item => {
+    item.addEventListener('touchstart', e => {
+      touchDragIdx = +item.dataset.idx;
+      item.classList.add('dragging');
+      // Create a visual clone following the finger
+      touchClone = item.cloneNode(true);
+      touchClone.style.cssText = `position:fixed;pointer-events:none;z-index:999;opacity:0.85;width:${item.offsetWidth}px;border-radius:var(--radius);background:var(--amber-pale);border:1.5px solid var(--amber);`;
+      document.body.appendChild(touchClone);
+    }, { passive: true });
+
+    item.addEventListener('touchmove', e => {
+      if (touchDragIdx === null) return;
+      const touch = e.touches[0];
+      if (touchClone) {
+        touchClone.style.left = (touch.clientX - touchClone.offsetWidth / 2) + 'px';
+        touchClone.style.top  = (touch.clientY - 30) + 'px';
+      }
+      // Find which item we're hovering over
+      list.querySelectorAll('.rank-item').forEach(i => i.classList.remove('drag-over'));
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      const hovered = el?.closest('.rank-item');
+      if (hovered && hovered !== item) hovered.classList.add('drag-over');
+    }, { passive: true });
+
+    item.addEventListener('touchend', e => {
+      if (touchDragIdx === null) return;
+      if (touchClone) { touchClone.remove(); touchClone = null; }
+      item.classList.remove('dragging');
+
+      const touch = e.changedTouches[0];
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      const target = el?.closest('.rank-item');
+      if (target) {
+        const targetIdx = +target.dataset.idx;
+        if (targetIdx !== touchDragIdx) {
+          const arr = S.answers.priorities;
+          const moved = arr.splice(touchDragIdx, 1)[0];
+          arr.splice(targetIdx, 0, moved);
+          renderStep();
+          requestAnimationFrame(initRankDrag);
+        }
+      }
+      touchDragIdx = null;
+      list.querySelectorAll('.rank-item').forEach(i => i.classList.remove('drag-over'));
+    }, { passive: true });
+  });
+}
+
+function stepNav(dir) {
+  S.step = Math.max(0, Math.min(STEPS.length - 1, S.step + dir));
+  renderStep();
+  window.scrollTo(0, 0);
+}
+
+function submitSurvey() {
+  goPage('loading');
+  runLoader();
+}
+
+/* ─────────────────────────────────────────────
+   LOADING ANIMATION + AI ACTIVITY SCORING
+───────────────────────────────────────────── */
+function markStep(id, done) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('active');
+  if (done) {
+    el.classList.add('done');
+    const ph = el.querySelector('.spin, .dot-placeholder');
+    if (ph) ph.outerHTML = '<span style="color:var(--sage);font-size:0.8rem;flex-shrink:0">✓</span>';
+  } else {
+    el.classList.add('active');
+    const ph = el.querySelector('.dot-placeholder');
+    if (ph) ph.outerHTML = '<div class="spin"></div>';
+  }
+}
+
+async function runLoader() {
+  // Step 0: reading stats
+  markStep('ls0', false);
+  await delay(900);
+  markStep('ls0', true);
+
+  // Step 1: AI activity scoring (the real async work)
+  markStep('ls1', false);
+  await scoreActivitiesWithAI();
+  markStep('ls1', true);
+
+  // Step 2: campus prefs
+  markStep('ls2', false);
+  await delay(800);
+  markStep('ls2', true);
+
+  // Step 3: probabilities
+  markStep('ls3', false);
+  await delay(800);
+  markStep('ls3', true);
+
+  // Step 4: building list
+  markStep('ls4', false);
+  await delay(600);
+  markStep('ls4', true);
+
+  await delay(300);
+  computeMatches();
+  goPage('results');
+  document.getElementById('pill-results').style.display = '';
+  document.getElementById('pill-dream').style.display = '';
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function scoreActivitiesWithAI() {
+  const acts = (S.answers.activityList || []).filter(a => a.name && a.name.trim());
+  if (!acts.length) { S.answers.actScoreTotal = 20; return; } // fallback if no activities entered
+
+  const actText = acts.map((a, i) =>
+    `${i+1}. Name: "${a.name}"${a.role ? ` | Role: "${a.role}"` : ''}${a.years ? ` | Duration: "${a.years}"` : ''}${a.context ? ` | Context: "${a.context}"` : ''}`
+  ).join('\n');
+
+  const prompt = `You are a college admissions expert scoring a high school student's extracurricular activities for college admissions strength.
+
+Student's activities:
+${actText}
+
+Student profile context:
+- Intended major: ${S.answers.major || 'Undecided'}
+- Leadership/awards: ${(S.answers.leadership || []).join(', ') || 'None listed'}
+- About them: ${S.answers.wantsFromCollege || ''} ${S.answers.hobbies || ''} ${S.answers.specificNeeds || ''}
+
+Score each activity 1–10 for college admissions strength. Use this rubric:
+- 9–10: Exceptional. Founded org, national award, paid research, competitive startup, elite internship, state/national athletic achievement
+- 7–8: Strong. Leadership role, meaningful community impact, sustained commitment 2+ years, professional experience
+- 5–6: Good. Regular participation with some initiative, part-time work, volunteering, typical club membership with growth
+- 3–4: Moderate. Standard participation, minimal leadership, short duration. Still valid — jobs and family responsibilities show character.
+- 1–2: Minimal admissions impact, though don't penalize activities that show responsibility or character
+
+IMPORTANT SCORING NOTES:
+- Do NOT penalize non-academic activities. A cashier job for 2 years = responsibility and work ethic = 5+. Basketball referee = certified skill + leadership = 5–6. Food bank volunteer = community commitment = 5–6.
+- Give credit for context clues: promotion, years of commitment, managing others, creating impact.
+- Consider the NARRATIVE across all activities together — a student working + volunteering + playing sports tells a compelling story even if each individual score is modest.
+
+Respond ONLY with a valid JSON array, no explanation, no markdown:
+[{"name":"exact activity name","score":7,"reason":"one sentence explanation max 15 words"},...]`;
+
+  try {
+    const res = await fetch('/.netlify/functions/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 800,
+        messages: [{ role: 'user', content: prompt }],
+      }),
+    });
+    const data = await res.json();
+    const text = (data.content?.[0]?.text || '').trim().replace(/```json|```/g, '').trim();
+    const scores = JSON.parse(text);
+
+    // Attach scores back to activity list
+    scores.forEach(s => {
+      const match = S.answers.activityList.find(a => a.name && a.name.trim().toLowerCase() === s.name.trim().toLowerCase());
+      if (match) { match._score = s.score; match._reason = s.reason; }
+    });
+
+    // Compute overall EC score 0–100 (avg of scores, scaled)
+    const validScores = S.answers.activityList.filter(a => a._score).map(a => a._score);
+    if (validScores.length) {
+      const avg = validScores.reduce((a,b) => a+b, 0) / validScores.length;
+      const bonus = Math.min(20, (validScores.length - 1) * 4); // breadth bonus
+      S.answers.actScoreTotal = Math.min(100, Math.round((avg / 10) * 80 + bonus));
+    } else {
+      S.answers.actScoreTotal = 20;
+    }
+  } catch (e) {
+    // Fallback: use activity count as rough proxy
+    const count = acts.length;
+    S.answers.actScoreTotal = Math.min(80, 15 + count * 10);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   COLLEGE MATCHING LOGIC
+   7 equally weighted factors (1/7 each):
+     1. GPA fit          5. Budget fit
+     2. Test score fit   6. Region/state fit
+     3. Academic rigor   7. Vibe/priority alignment
+     4. EC strength
+   Tiers (safety/target/reach) assigned DYNAMICALLY per student profile.
+   Best Match = highest composite score across all tiers.
+───────────────────────────────────────────── */
+function computeMatches() {
+  const a = S.answers;
+
+  const gpa    = Math.min(4.0, parseFloat(a.gpa) || 2.5);
+  const sat    = parseInt(a.sat) || 0;
+  const act    = parseInt(a.act) || 0;
+  const budget = parseInt(a.budget) || 35;
+  const types  = a.types  || [];
+  const major  = a.major  || 'Undecided';
+
+  // AP/IB rigor
+  const apCount = a.apCourses ? a.apCourses.length
+    : (a.ap === '0–2' ? 1 : a.ap === '3–5' ? 4 : a.ap === '6–9' ? 7 : a.ap === '10+' ? 12 : 0);
+
+  // Community college rigor bonus
+  const ccCount = a.ccCount === '1–2' ? 1.5 : a.ccCount === '3–5' ? 4 : a.ccCount === '6–9' ? 7 : a.ccCount === '10+' ? 11 : 0;
+  const hasCCExp = ['Yes, currently enrolled','Yes, completed some','Planning to'].includes(a.ccTaken);
+  const rigorTotal = apCount + (hasCCExp ? ccCount * 0.7 : 0);
+
+  // EC strength
+  const actScore = typeof a.actScoreTotal === 'number' ? a.actScoreTotal : 30;
+  const leadership = a.leadership || [];
+  const leadershipBonus = Math.min(15, leadership.filter(l => l !== 'None yet').length * 5);
+  const ecStrength = Math.min(100, actScore + leadershipBonus);
+
+  // Top campus priorities
+  const topPriorities = (a.priorities || []).slice(0, 3).map(p => p.t);
+
+  // About-you extras — map chips to vibe keywords for the scoreCollege function
+  const extraPrefs   = a.extraPrefs   || [];
+  const personalVibe = a.personalVibe || [];
+
+  // Build an augmented priority list that includes extra prefs
+  const augmentedVibes = [...topPriorities];
+  if (extraPrefs.some(p => p.includes('Greek'))) augmentedVibes.push('Greek');
+  if (extraPrefs.some(p => p.includes('sports'))) augmentedVibes.push('sports');
+  if (extraPrefs.some(p => p.includes('arts') || p.includes('music'))) augmentedVibes.push('arts');
+  if (extraPrefs.some(p => p.includes('research') || p.includes('Startup'))) augmentedVibes.push('research');
+  if (extraPrefs.some(p => p.includes('LGBTQ') || p.includes('inclusive') || p.includes('diversity'))) augmentedVibes.push('diversity');
+  if (extraPrefs.some(p => p.includes('religious') || p.includes('HBCU') || p.includes('HSI'))) augmentedVibes.push('diversity');
+  if (extraPrefs.some(p => p.includes('Urban') || p.includes('city'))) augmentedVibes.push('city');
+  if (personalVibe.some(v => v.includes('academic') || v.includes('driven') || v.includes('challenged'))) augmentedVibes.push('academics','research');
+  if (personalVibe.some(v => v.includes('Social') || v.includes('play hard'))) augmentedVibes.push('social','Greek');
+  if (personalVibe.some(v => v.includes('career') || v.includes('entrepreneurial'))) augmentedVibes.push('career','research');
+  if (personalVibe.some(v => v.includes('artist') || v.includes('creative'))) augmentedVibes.push('arts');
+  if (personalVibe.some(v => v.includes('introverted') || v.includes('quieter'))) augmentedVibes.push('campus');
+
+  // Region / state setup
+  const selectedRegions = a.region || [];
+  const wantNoRegionPref = selectedRegions.includes('No preference') || selectedRegions.length === 0;
+  const homeState  = a.homeState || '';
+  const wantInState  = types.includes('Public in-state');
+  const wantOutState = types.includes('Public out-of-state');
+  const wantPriv   = types.includes('Private university');
+  const wantLib    = types.includes('Liberal arts college');
+
+  const STATE_REGION = {
+    'Maine':'Northeast','New Hampshire':'Northeast','Vermont':'Northeast','Massachusetts':'Northeast',
+    'Rhode Island':'Northeast','Connecticut':'Northeast','New York':'Northeast','New Jersey':'Northeast',
+    'Pennsylvania':'Northeast','Maryland':'Northeast','Delaware':'Northeast','Washington D.C.':'Northeast',
+    'Virginia':'Southeast','North Carolina':'Southeast','South Carolina':'Southeast','Georgia':'Southeast',
+    'Florida':'Southeast','Alabama':'Southeast','Mississippi':'Southeast','Tennessee':'Southeast',
+    'Kentucky':'Southeast','West Virginia':'Southeast','Arkansas':'Southeast','Louisiana':'Southeast',
+    'Ohio':'Midwest','Michigan':'Midwest','Indiana':'Midwest','Illinois':'Midwest','Wisconsin':'Midwest',
+    'Minnesota':'Midwest','Iowa':'Midwest','Missouri':'Midwest','North Dakota':'Midwest','South Dakota':'Midwest',
+    'Nebraska':'Midwest','Kansas':'Midwest',
+    'Texas':'Southwest','Oklahoma':'Southwest','New Mexico':'Southwest','Arizona':'Southwest',
+    'California':'West Coast','Oregon':'West Coast','Washington':'West Coast','Hawaii':'West Coast',
+    'Alaska':'West Coast','Nevada':'Mountain West','Utah':'Mountain West','Colorado':'Mountain West',
+    'Wyoming':'Mountain West','Montana':'Mountain West','Idaho':'Mountain West',
+  };
+
+  // Normalize test score to SAT scale
+  const testScore = sat > 0 ? sat : (act > 0 ? act * 44.4 : 0);
+  const effectiveTest = testScore || (gpa / 4.0) * 1400;
+
+  /* ══════════════════════════════════════════════
+     SCORE FUNCTION — 7 equal factors
+  ══════════════════════════════════════════════ */
+  function scoreCollege(c) {
+    // 1. GPA fit
+    const gpaGap = gpa - c.reqGPA;
+    const gpaFit = c.reqGPA === 0 ? 1.0
+      : gpaGap >= 0 ? Math.min(1.0, 1.0 + gpaGap * 0.08)
+      : Math.max(0, 1.0 + gpaGap * 0.55);
+
+    // 2. Test score fit
+    const testGap = effectiveTest - c.reqTest;
+    const testFit = c.reqTest === 0 ? 1.0
+      : testGap >= 0 ? Math.min(1.0, 1.0 + testGap / 600)
+      : Math.max(0, 1.0 + testGap / 300);
+
+    // 3. Academic rigor fit
+    const rigorFit = c.reqAP === 0 ? 1.0
+      : Math.min(1.0, rigorTotal / Math.max(c.reqAP, 1));
+
+    // 4. EC strength fit — threshold scales with school selectivity
+    const ecThreshold = c.reqGPA >= 3.9 ? 75 : c.reqGPA >= 3.7 ? 55 : c.reqGPA >= 3.4 ? 40 : c.reqGPA >= 3.0 ? 25 : 10;
+    const ecFit = Math.min(1.0, ecStrength / Math.max(ecThreshold, 1));
+
+    // 5. Budget fit
+    const effectiveCost = (c.isPublic && wantInState && c.state === homeState)
+      ? (c.costInState || c.costK) : c.costK;
+    const overBudget = Math.max(0, effectiveCost - budget);
+    const budgetFit = overBudget === 0 ? 1.0 : Math.max(0, 1.0 - overBudget / 45);
+
+    // 6. Region / state fit
+    let regionFit = 0.5;
+    if (wantInState && c.isPublic) {
+      regionFit = c.state === homeState ? 1.0 : 0.05;
+    } else if (wantOutState && c.isPublic) {
+      if (c.state === homeState) regionFit = 0.05;
+      else if (wantNoRegionPref) regionFit = 0.7;
+      else regionFit = selectedRegions.includes(c.region) ? 1.0 : 0.2;
+    } else {
+      if (wantNoRegionPref) regionFit = 0.7;
+      else regionFit = selectedRegions.includes(c.region) ? 1.0 : 0.35;
+    }
+    if (!c.isPublic && regionFit < 0.5) regionFit = Math.max(0.45, regionFit);
+
+    // 7. Vibe / campus priority alignment
+    const schoolVibes = c.vibes || [];
+    const matchCount = augmentedVibes.filter(p =>
+      schoolVibes.some(v => p.toLowerCase().includes(v) || v.includes(p.toLowerCase().split(' ')[0]))
+    ).length;
+    const vibeFit = augmentedVibes.length === 0 ? 0.5
+      : Math.min(1.0, 0.3 + matchCount / Math.max(augmentedVibes.length, 3) * 0.7);
+
+    const raw = (gpaFit + testFit + rigorFit + ecFit + budgetFit + regionFit + vibeFit) / 7;
+    const libBonus = (wantLib && c.isLibArts) ? 0.06 : 0;
+    return Math.min(1.0, raw + libBonus);
+  }
+
+  /* ══════════════════════════════════════════════
+     COLLEGE DATABASE
+     vibes[] keywords matched against student's campus priorities
+  ══════════════════════════════════════════════ */
+  const db = [
+    // ═══ SAFETY-RANGE SCHOOLS (reqGPA 2.6–3.3, reqTest 990–1200) ═══
+    { name:'University of Arizona',loc:'Tucson, AZ',state:'Arizona',region:'Southwest',isPublic:true,reqGPA:2.8,reqTest:1060,reqAP:0,acceptRate:85,costK:32,costInState:14,tags:['Affordable','Campus life',major],vibes:['academics','social','sports','clubs','city'] },
+    { name:'Arizona State University',loc:'Tempe, AZ',state:'Arizona',region:'Southwest',isPublic:true,reqGPA:2.9,reqTest:1080,reqAP:1,acceptRate:88,costK:29,costInState:12,tags:['Large campus','Research',major],vibes:['research','academics','social','sports','diversity'] },
+    { name:'Cal State Long Beach',loc:'Long Beach, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:2.8,reqTest:1040,reqAP:0,acceptRate:40,costK:28,costInState:16,tags:['Affordable','Diverse campus',major],vibes:['diversity','city','academics','clubs'] },
+    { name:'Cal State Fullerton',loc:'Fullerton, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:2.8,reqTest:1020,reqAP:0,acceptRate:56,costK:27,costInState:15,tags:['Commuter friendly','Affordable',major],vibes:['academics','diversity','city'] },
+    { name:'Cal Poly Pomona',loc:'Pomona, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:3.0,reqTest:1060,reqAP:1,acceptRate:55,costK:28,costInState:18,tags:['Hands-on','Engineering',major],vibes:['academics','research','career'] },
+    { name:'Sacramento State',loc:'Sacramento, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:2.7,reqTest:990,reqAP:0,acceptRate:73,costK:24,costInState:14,tags:['Affordable','City campus',major],vibes:['city','academics','diversity'] },
+    { name:'San Diego State University',loc:'San Diego, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:3.3,reqTest:1160,reqAP:2,acceptRate:35,costK:27,costInState:18,tags:['Social scene','Beach city','D1 athletics'],vibes:['social','sports','Greek','city','clubs'] },
+    { name:'University of Nevada Las Vegas',loc:'Las Vegas, NV',state:'Nevada',region:'Mountain West',isPublic:true,reqGPA:2.6,reqTest:1010,reqAP:0,acceptRate:83,costK:22,costInState:12,tags:['Urban campus','Affordable','Growing'],vibes:['city','diversity','academics'] },
+    { name:'University of Nevada Reno',loc:'Reno, NV',state:'Nevada',region:'Mountain West',isPublic:true,reqGPA:2.8,reqTest:1040,reqAP:0,acceptRate:83,costK:23,costInState:11,tags:['Campus life','Mountain setting',major],vibes:['academics','research','clubs'] },
+    { name:'University of Oregon',loc:'Eugene, OR',state:'Oregon',region:'West Coast',isPublic:true,reqGPA:3.2,reqTest:1140,reqAP:2,acceptRate:82,costK:38,costInState:16,tags:['Scenic campus','Greek life','D1'],vibes:['social','Greek','sports','campus'] },
+    { name:'Oregon State University',loc:'Corvallis, OR',state:'Oregon',region:'West Coast',isPublic:true,reqGPA:3.0,reqTest:1060,reqAP:1,acceptRate:80,costK:32,costInState:14,tags:['STEM focus',major,'Campus life'],vibes:['academics','research','clubs','sports'] },
+    { name:'Western Oregon University',loc:'Monmouth, OR',state:'Oregon',region:'West Coast',isPublic:true,reqGPA:2.7,reqTest:990,reqAP:0,acceptRate:96,costK:26,costInState:13,tags:['Small campus','Affordable',major],vibes:['clubs','academics','campus'] },
+    { name:'University of Washington Tacoma',loc:'Tacoma, WA',state:'Washington',region:'West Coast',isPublic:true,reqGPA:2.8,reqTest:1000,reqAP:0,acceptRate:79,costK:28,costInState:14,tags:['Urban campus','Affordable',major],vibes:['city','diversity','academics'] },
+    { name:'Western Washington University',loc:'Bellingham, WA',state:'Washington',region:'West Coast',isPublic:true,reqGPA:3.0,reqTest:1060,reqAP:1,acceptRate:88,costK:29,costInState:15,tags:['Scenic','Small campus',major],vibes:['campus','clubs','academics'] },
+    { name:'Eastern Washington University',loc:'Cheney, WA',state:'Washington',region:'West Coast',isPublic:true,reqGPA:2.7,reqTest:990,reqAP:0,acceptRate:95,costK:24,costInState:11,tags:['Affordable',major,'Small campus'],vibes:['academics','clubs'] },
+    { name:'University of Idaho',loc:'Moscow, ID',state:'Idaho',region:'Mountain West',isPublic:true,reqGPA:2.8,reqTest:1020,reqAP:0,acceptRate:76,costK:26,costInState:11,tags:['College town','Affordable',major],vibes:['campus','clubs','academics'] },
+    { name:'University of Montana',loc:'Missoula, MT',state:'Montana',region:'Mountain West',isPublic:true,reqGPA:2.7,reqTest:1000,reqAP:0,acceptRate:94,costK:27,costInState:12,tags:['Outdoor lifestyle',major,'Affordable'],vibes:['campus','clubs'] },
+    { name:'University of Wyoming',loc:'Laramie, WY',state:'Wyoming',region:'Mountain West',isPublic:true,reqGPA:2.8,reqTest:1030,reqAP:0,acceptRate:96,costK:22,costInState:10,tags:['Very affordable','Small campus',major],vibes:['academics','campus'] },
+    { name:'University of New Mexico',loc:'Albuquerque, NM',state:'New Mexico',region:'Southwest',isPublic:true,reqGPA:2.7,reqTest:1000,reqAP:0,acceptRate:83,costK:23,costInState:10,tags:['Affordable','Diverse',major],vibes:['diversity','academics','city'] },
+    { name:'University of Utah',loc:'Salt Lake City, UT',state:'Utah',region:'Mountain West',isPublic:true,reqGPA:2.9,reqTest:1080,reqAP:1,acceptRate:84,costK:28,costInState:13,tags:['City access','Research',major],vibes:['research','academics','city','career'] },
+    { name:'Utah State University',loc:'Logan, UT',state:'Utah',region:'Mountain West',isPublic:true,reqGPA:2.7,reqTest:1000,reqAP:0,acceptRate:99,costK:24,costInState:10,tags:['Affordable','Campus life',major],vibes:['campus','clubs','sports'] },
+    { name:'Colorado State University',loc:'Fort Collins, CO',state:'Colorado',region:'Mountain West',isPublic:true,reqGPA:3.0,reqTest:1070,reqAP:1,acceptRate:77,costK:30,costInState:14,tags:['Outdoor lifestyle','Research',major],vibes:['research','academics','clubs','campus'] },
+    { name:'University of Northern Colorado',loc:'Greeley, CO',state:'Colorado',region:'Mountain West',isPublic:true,reqGPA:2.8,reqTest:1010,reqAP:0,acceptRate:92,costK:24,costInState:12,tags:['Affordable','College town',major],vibes:['campus','academics'] },
+    { name:'Iowa State University',loc:'Ames, IA',state:'Iowa',region:'Midwest',isPublic:true,reqGPA:2.9,reqTest:1060,reqAP:1,acceptRate:91,costK:23,costInState:11,tags:['STEM focus','Affordable',major],vibes:['academics','research','career'] },
+    { name:'University of Iowa',loc:'Iowa City, IA',state:'Iowa',region:'Midwest',isPublic:true,reqGPA:3.0,reqTest:1090,reqAP:1,acceptRate:83,costK:29,costInState:11,tags:['Big Ten','Research',major],vibes:['research','academics','sports','social'] },
+    { name:'University of Nebraska',loc:'Lincoln, NE',state:'Nebraska',region:'Midwest',isPublic:true,reqGPA:3.0,reqTest:1070,reqAP:1,acceptRate:77,costK:25,costInState:11,tags:['Campus life','D1 sports',major],vibes:['sports','campus','academics','social'] },
+    { name:'Kansas State University',loc:'Manhattan, KS',state:'Kansas',region:'Midwest',isPublic:true,reqGPA:2.8,reqTest:1040,reqAP:0,acceptRate:94,costK:24,costInState:11,tags:['Affordable','Campus traditions',major],vibes:['campus','sports','academics'] },
+    { name:'University of Kansas',loc:'Lawrence, KS',state:'Kansas',region:'Midwest',isPublic:true,reqGPA:2.8,reqTest:1050,reqAP:0,acceptRate:93,costK:27,costInState:11,tags:['College town','Big 12',major],vibes:['campus','sports','social','Greek'] },
+    { name:'Missouri State University',loc:'Springfield, MO',state:'Missouri',region:'Midwest',isPublic:true,reqGPA:2.8,reqTest:1020,reqAP:0,acceptRate:90,costK:20,costInState:10,tags:['Affordable','Campus life',major],vibes:['campus','clubs','academics'] },
+    { name:'Oklahoma State University',loc:'Stillwater, OK',state:'Oklahoma',region:'Southwest',isPublic:true,reqGPA:2.8,reqTest:1040,reqAP:0,acceptRate:71,costK:24,costInState:11,tags:['Campus traditions','D1 sports',major],vibes:['sports','campus','social','Greek'] },
+    { name:'University of Oklahoma',loc:'Norman, OK',state:'Oklahoma',region:'Southwest',isPublic:true,reqGPA:2.9,reqTest:1070,reqAP:1,acceptRate:76,costK:26,costInState:11,tags:['Big 12','Campus life',major],vibes:['sports','campus','social','Greek','diversity'] },
+    { name:'Texas Tech University',loc:'Lubbock, TX',state:'Texas',region:'Southwest',isPublic:true,reqGPA:3.0,reqTest:1090,reqAP:1,acceptRate:69,costK:27,costInState:13,tags:['Big 12','Campus life',major],vibes:['sports','campus','social','Greek'] },
+    { name:'University of North Texas',loc:'Denton, TX',state:'Texas',region:'Southwest',isPublic:true,reqGPA:2.8,reqTest:1040,reqAP:0,acceptRate:79,costK:24,costInState:11,tags:['Affordable','Music scene',major],vibes:['arts','city','diversity','clubs'] },
+    { name:'Sam Houston State University',loc:'Huntsville, TX',state:'Texas',region:'Southwest',isPublic:true,reqGPA:2.8,reqTest:1000,reqAP:0,acceptRate:60,costK:20,costInState:9,tags:['Affordable',major,'Small campus'],vibes:['academics','campus'] },
+    { name:'University of Arkansas',loc:'Fayetteville, AR',state:'Arkansas',region:'Southeast',isPublic:true,reqGPA:2.9,reqTest:1070,reqAP:1,acceptRate:70,costK:24,costInState:11,tags:['SEC school','Campus life',major],vibes:['sports','campus','social','Greek'] },
+    { name:'University of Alabama',loc:'Tuscaloosa, AL',state:'Alabama',region:'Southeast',isPublic:true,reqGPA:2.9,reqTest:1060,reqAP:0,acceptRate:80,costK:28,costInState:13,tags:['SEC school','Greek life','D1'],vibes:['sports','Greek','social','campus'] },
+    { name:'Auburn University',loc:'Auburn, AL',state:'Alabama',region:'Southeast',isPublic:true,reqGPA:3.1,reqTest:1120,reqAP:2,acceptRate:77,costK:32,costInState:14,tags:['SEC school','Engineering',major],vibes:['sports','academics','career','campus'] },
+    { name:'University of Mississippi',loc:'Oxford, MS',state:'Mississippi',region:'Southeast',isPublic:true,reqGPA:2.8,reqTest:1020,reqAP:0,acceptRate:93,costK:22,costInState:10,tags:['Campus traditions','Affordable',major],vibes:['social','Greek','sports','campus'] },
+    { name:'Mississippi State University',loc:'Starkville, MS',state:'Mississippi',region:'Southeast',isPublic:true,reqGPA:2.8,reqTest:1020,reqAP:0,acceptRate:60,costK:22,costInState:10,tags:['SEC school','STEM',major],vibes:['academics','sports','campus'] },
+    { name:'Louisiana State University',loc:'Baton Rouge, LA',state:'Louisiana',region:'Southeast',isPublic:true,reqGPA:3.0,reqTest:1070,reqAP:1,acceptRate:74,costK:26,costInState:12,tags:['SEC school','Vibrant culture',major],vibes:['sports','social','Greek','diversity','campus'] },
+    { name:'University of Louisiana Lafayette',loc:'Lafayette, LA',state:'Louisiana',region:'Southeast',isPublic:true,reqGPA:2.7,reqTest:990,reqAP:0,acceptRate:55,costK:19,costInState:9,tags:['Affordable','Culture',major],vibes:['diversity','campus','social'] },
+    { name:'University of Kentucky',loc:'Lexington, KY',state:'Kentucky',region:'Southeast',isPublic:true,reqGPA:2.9,reqTest:1080,reqAP:1,acceptRate:94,costK:29,costInState:13,tags:['SEC school','Research',major],vibes:['sports','research','campus','social'] },
+    { name:'University of Tennessee',loc:'Knoxville, TN',state:'Tennessee',region:'Southeast',isPublic:true,reqGPA:3.0,reqTest:1100,reqAP:1,acceptRate:70,costK:28,costInState:13,tags:['SEC school','D1 sports',major],vibes:['sports','campus','social','Greek'] },
+    { name:'Tennessee State University',loc:'Nashville, TN',state:'Tennessee',region:'Southeast',isPublic:true,reqGPA:2.7,reqTest:970,reqAP:0,acceptRate:96,costK:21,costInState:9,tags:['HBCU','Nashville',major],vibes:['diversity','city','clubs','academics'] },
+    { name:'East Tennessee State University',loc:'Johnson City, TN',state:'Tennessee',region:'Southeast',isPublic:true,reqGPA:2.7,reqTest:990,reqAP:0,acceptRate:89,costK:21,costInState:10,tags:['Affordable','Small campus',major],vibes:['academics','campus'] },
+    { name:'University of South Carolina',loc:'Columbia, SC',state:'South Carolina',region:'Southeast',isPublic:true,reqGPA:3.1,reqTest:1110,reqAP:2,acceptRate:67,costK:33,costInState:14,tags:['SEC school','Campus life',major],vibes:['sports','campus','social','Greek'] },
+    { name:'Clemson University',loc:'Clemson, SC',state:'South Carolina',region:'Southeast',isPublic:true,reqGPA:3.5,reqTest:1230,reqAP:4,acceptRate:43,costK:35,costInState:16,tags:['ACC school','Engineering',major],vibes:['sports','academics','campus','career'] },
+    { name:'Coastal Carolina University',loc:'Conway, SC',state:'South Carolina',region:'Southeast',isPublic:true,reqGPA:2.8,reqTest:1010,reqAP:0,acceptRate:62,costK:25,costInState:12,tags:['Beach nearby','Affordable',major],vibes:['campus','social','sports'] },
+    { name:'UNC Wilmington',loc:'Wilmington, NC',state:'North Carolina',region:'Southeast',isPublic:true,reqGPA:2.9,reqTest:1060,reqAP:1,acceptRate:72,costK:25,costInState:11,tags:['Beach campus','Affordable',major],vibes:['campus','social','sports'] },
+    { name:'Appalachian State University',loc:'Boone, NC',state:'North Carolina',region:'Southeast',isPublic:true,reqGPA:3.0,reqTest:1090,reqAP:1,acceptRate:77,costK:26,costInState:11,tags:['Mountain campus','Affordable',major],vibes:['campus','clubs','academics'] },
+    { name:'East Carolina University',loc:'Greenville, NC',state:'North Carolina',region:'Southeast',isPublic:true,reqGPA:2.9,reqTest:1040,reqAP:0,acceptRate:88,costK:23,costInState:10,tags:['Affordable','Campus life',major],vibes:['campus','social','sports'] },
+    { name:'West Virginia University',loc:'Morgantown, WV',state:'West Virginia',region:'Southeast',isPublic:true,reqGPA:2.9,reqTest:1030,reqAP:0,acceptRate:82,costK:27,costInState:11,tags:['College town','D1 sports',major],vibes:['sports','social','campus','Greek'] },
+    { name:'Marshall University',loc:'Huntington, WV',state:'West Virginia',region:'Southeast',isPublic:true,reqGPA:2.7,reqTest:990,reqAP:0,acceptRate:95,costK:21,costInState:9,tags:['Affordable',major,'Small campus'],vibes:['academics','campus'] },
+    { name:'University of Georgia',loc:'Athens, GA',state:'Georgia',region:'Southeast',isPublic:true,reqGPA:3.3,reqTest:1220,reqAP:3,acceptRate:37,costK:29,costInState:13,tags:['SEC school','Campus life',major],vibes:['sports','social','Greek','campus','research'] },
+    { name:'Georgia State University',loc:'Atlanta, GA',state:'Georgia',region:'Southeast',isPublic:true,reqGPA:2.8,reqTest:1010,reqAP:0,acceptRate:56,costK:26,costInState:12,tags:['Atlanta access','Diverse',major],vibes:['diversity','city','academics','career'] },
+    { name:'Kennesaw State University',loc:'Kennesaw, GA',state:'Georgia',region:'Southeast',isPublic:true,reqGPA:2.8,reqTest:1010,reqAP:0,acceptRate:72,costK:23,costInState:11,tags:['Affordable',major,'Growing campus'],vibes:['academics','diversity','campus'] },
+    { name:'University of Central Florida',loc:'Orlando, FL',state:'Florida',region:'Southeast',isPublic:true,reqGPA:3.1,reqTest:1150,reqAP:2,acceptRate:37,costK:23,costInState:10,tags:['Large campus','Innovation',major],vibes:['academics','research','diversity','career','city'] },
+    { name:'University of South Florida',loc:'Tampa, FL',state:'Florida',region:'Southeast',isPublic:true,reqGPA:3.1,reqTest:1120,reqAP:2,acceptRate:44,costK:22,costInState:10,tags:['Tampa Bay area','Research',major],vibes:['research','academics','diversity','city'] },
+    { name:'Florida State University',loc:'Tallahassee, FL',state:'Florida',region:'Southeast',isPublic:true,reqGPA:3.5,reqTest:1240,reqAP:4,acceptRate:25,costK:22,costInState:10,tags:['ACC school','Social scene',major],vibes:['social','sports','Greek','academics','campus'] },
+    { name:'Florida Atlantic University',loc:'Boca Raton, FL',state:'Florida',region:'Southeast',isPublic:true,reqGPA:2.9,reqTest:1070,reqAP:0,acceptRate:77,costK:21,costInState:10,tags:['Beach nearby','Affordable',major],vibes:['academics','diversity','campus'] },
+    { name:'University of Rhode Island',loc:'Kingston, RI',state:'Rhode Island',region:'Northeast',isPublic:true,reqGPA:2.9,reqTest:1080,reqAP:1,acceptRate:75,costK:32,costInState:16,tags:['New England',major,'Campus life'],vibes:['campus','research','sports','academics'] },
+    { name:'University of Maine',loc:'Orono, ME',state:'Maine',region:'Northeast',isPublic:true,reqGPA:2.8,reqTest:1040,reqAP:0,acceptRate:87,costK:29,costInState:13,tags:['Small campus','Affordable',major],vibes:['campus','academics','clubs'] },
+    { name:'University of New Hampshire',loc:'Durham, NH',state:'New Hampshire',region:'Northeast',isPublic:true,reqGPA:3.0,reqTest:1080,reqAP:1,acceptRate:82,costK:37,costInState:21,tags:['New England','Campus life',major],vibes:['campus','social','sports','research'] },
+    { name:'University of Vermont',loc:'Burlington, VT',state:'Vermont',region:'Northeast',isPublic:true,reqGPA:3.0,reqTest:1100,reqAP:1,acceptRate:64,costK:38,costInState:18,tags:['Vermont outdoor life',major,'Small college town'],vibes:['academics','campus','diversity','clubs'] },
+    { name:'UMass Amherst',loc:'Amherst, MA',state:'Massachusetts',region:'Northeast',isPublic:true,reqGPA:3.3,reqTest:1180,reqAP:3,acceptRate:64,costK:35,costInState:18,tags:['Research university','Big campus',major],vibes:['research','academics','social','sports','clubs'] },
+    { name:'UMass Boston',loc:'Boston, MA',state:'Massachusetts',region:'Northeast',isPublic:true,reqGPA:3.0,reqTest:1050,reqAP:1,acceptRate:77,costK:31,costInState:15,tags:['Urban campus','Boston access',major],vibes:['city','diversity','academics','career'] },
+    { name:'University of Connecticut',loc:'Storrs, CT',state:'Connecticut',region:'Northeast',isPublic:true,reqGPA:3.3,reqTest:1200,reqAP:3,acceptRate:54,costK:37,costInState:18,tags:['Research','New England',major],vibes:['research','academics','sports','campus'] },
+    { name:'Rutgers University',loc:'New Brunswick, NJ',state:'New Jersey',region:'Northeast',isPublic:true,reqGPA:3.3,reqTest:1200,reqAP:3,acceptRate:61,costK:35,costInState:16,tags:['Big Ten','NYC proximity',major],vibes:['research','academics','diversity','career','city'] },
+    { name:'SUNY Binghamton',loc:'Binghamton, NY',state:'New York',region:'Northeast',isPublic:true,reqGPA:3.4,reqTest:1240,reqAP:4,acceptRate:42,costK:26,costInState:12,tags:['Honors programs','Affordable',major],vibes:['academics','research','clubs','career'] },
+    { name:'SUNY Stony Brook',loc:'Stony Brook, NY',state:'New York',region:'Northeast',isPublic:true,reqGPA:3.5,reqTest:1250,reqAP:4,acceptRate:50,costK:27,costInState:13,tags:['Research university','STEM',major],vibes:['research','academics','diversity','career'] },
+    { name:'SUNY Buffalo',loc:'Buffalo, NY',state:'New York',region:'Northeast',isPublic:true,reqGPA:3.2,reqTest:1150,reqAP:3,acceptRate:60,costK:26,costInState:12,tags:['Large public','Research',major],vibes:['research','academics','sports','clubs'] },
+    { name:'SUNY Albany',loc:'Albany, NY',state:'New York',region:'Northeast',isPublic:true,reqGPA:3.0,reqTest:1090,reqAP:1,acceptRate:69,costK:25,costInState:11,tags:['State capital',major,'Affordable'],vibes:['academics','clubs','diversity'] },
+    { name:'Indiana University',loc:'Bloomington, IN',state:'Indiana',region:'Midwest',isPublic:true,reqGPA:3.3,reqTest:1160,reqAP:2,acceptRate:80,costK:37,costInState:12,tags:['Big Ten','Vibrant campus',major],vibes:['social','sports','Greek','campus','academics'] },
+    { name:'Ball State University',loc:'Muncie, IN',state:'Indiana',region:'Midwest',isPublic:true,reqGPA:2.8,reqTest:1020,reqAP:0,acceptRate:70,costK:23,costInState:10,tags:['Affordable',major,'Architecture'],vibes:['academics','campus','clubs','arts'] },
+    { name:'Ohio University',loc:'Athens, OH',state:'Ohio',region:'Midwest',isPublic:true,reqGPA:2.9,reqTest:1040,reqAP:0,acceptRate:75,costK:28,costInState:13,tags:['College town','Campus life',major],vibes:['social','campus','sports','Greek'] },
+    { name:'Miami University Ohio',loc:'Oxford, OH',state:'Ohio',region:'Midwest',isPublic:true,reqGPA:3.3,reqTest:1190,reqAP:3,acceptRate:83,costK:38,costInState:18,tags:['Beautiful campus','Preppy',major],vibes:['academics','social','Greek','campus'] },
+    { name:'Bowling Green State University',loc:'Bowling Green, OH',state:'Ohio',region:'Midwest',isPublic:true,reqGPA:2.8,reqTest:1010,reqAP:0,acceptRate:72,costK:21,costInState:10,tags:['Affordable',major,'Small campus'],vibes:['academics','campus','clubs'] },
+    { name:'Minnesota State Mankato',loc:'Mankato, MN',state:'Minnesota',region:'Midwest',isPublic:true,reqGPA:2.7,reqTest:980,reqAP:0,acceptRate:61,costK:18,costInState:9,tags:['Affordable',major,'Small campus'],vibes:['academics','campus'] },
+    { name:'UW Milwaukee',loc:'Milwaukee, WI',state:'Wisconsin',region:'Midwest',isPublic:true,reqGPA:2.8,reqTest:1020,reqAP:0,acceptRate:81,costK:24,costInState:11,tags:['Urban campus','Affordable',major],vibes:['city','diversity','academics'] },
+    { name:'Western Michigan University',loc:'Kalamazoo, MI',state:'Michigan',region:'Midwest',isPublic:true,reqGPA:2.9,reqTest:1040,reqAP:0,acceptRate:82,costK:24,costInState:11,tags:['Affordable',major,'Campus life'],vibes:['academics','campus','clubs','sports'] },
+    { name:'Temple University',loc:'Philadelphia, PA',state:'Pennsylvania',region:'Northeast',isPublic:true,reqGPA:3.1,reqTest:1110,reqAP:2,acceptRate:80,costK:33,costInState:16,tags:['Urban campus','Philadelphia',major],vibes:['city','diversity','academics','career'] },
+    { name:'University of Delaware',loc:'Newark, DE',state:'Delaware',region:'Northeast',isPublic:true,reqGPA:3.4,reqTest:1200,reqAP:3,acceptRate:67,costK:36,costInState:16,tags:['Mid-Atlantic',major,'Research'],vibes:['research','academics','social','campus'] },
+    { name:'Towson University',loc:'Towson, MD',state:'Maryland',region:'Northeast',isPublic:true,reqGPA:3.0,reqTest:1070,reqAP:1,acceptRate:84,costK:27,costInState:13,tags:['Baltimore area','Affordable',major],vibes:['academics','campus','diversity'] },
+    { name:'James Madison University',loc:'Harrisonburg, VA',state:'Virginia',region:'Southeast',isPublic:true,reqGPA:3.3,reqTest:1150,reqAP:3,acceptRate:72,costK:30,costInState:14,tags:['Beautiful campus','Social scene',major],vibes:['social','campus','clubs','sports'] },
+    { name:'George Mason University',loc:'Fairfax, VA',state:'Virginia',region:'Southeast',isPublic:true,reqGPA:3.2,reqTest:1140,reqAP:2,acceptRate:90,costK:34,costInState:14,tags:['DC proximity','Diverse',major],vibes:['diversity','city','academics','career'] },
+    { name:'Old Dominion University',loc:'Norfolk, VA',state:'Virginia',region:'Southeast',isPublic:true,reqGPA:2.9,reqTest:1040,reqAP:0,acceptRate:91,costK:26,costInState:12,tags:['Coastal','Affordable',major],vibes:['campus','academics','diversity'] },
+
+    // ═══ TARGET-RANGE SCHOOLS (reqGPA 3.2–3.8, reqTest 1120–1400) ═══
+    { name:'University of Washington',loc:'Seattle, WA',state:'Washington',region:'West Coast',isPublic:true,reqGPA:3.7,reqTest:1310,reqAP:6,acceptRate:46,costK:40,costInState:14,tags:['Top research','Seattle','Tech hub'],vibes:['research','academics','career','city','diversity'] },
+    { name:'Washington State University',loc:'Pullman, WA',state:'Washington',region:'West Coast',isPublic:true,reqGPA:3.2,reqTest:1120,reqAP:3,acceptRate:76,costK:28,costInState:14,tags:['Pac-12',major,'College town'],vibes:['sports','campus','academics','Greek'] },
+    { name:'UC Santa Cruz',loc:'Santa Cruz, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:3.5,reqTest:1240,reqAP:4,acceptRate:47,costK:36,costInState:16,tags:['Scenic campus','Research',major],vibes:['research','academics','diversity','campus'] },
+    { name:'UC Davis',loc:'Davis, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:3.8,reqTest:1310,reqAP:6,acceptRate:39,costK:37,costInState:16,tags:['Agriculture & science',major,'Research'],vibes:['research','academics','clubs','diversity'] },
+    { name:'UC Santa Barbara',loc:'Santa Barbara, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:3.8,reqTest:1330,reqAP:6,acceptRate:29,costK:38,costInState:16,tags:['Beautiful campus','Beach',major],vibes:['social','research','campus','diversity'] },
+    { name:'UC Irvine',loc:'Irvine, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:3.8,reqTest:1330,reqAP:6,acceptRate:27,costK:37,costInState:15,tags:['SoCal location',major,'Research'],vibes:['research','academics','diversity','career'] },
+    { name:'Cal Poly SLO',loc:'San Luis Obispo, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:3.8,reqTest:1340,reqAP:5,acceptRate:29,costK:30,costInState:20,tags:['Learn-by-doing','Competitive',major],vibes:['academics','career','research'] },
+    { name:'University of Colorado Boulder',loc:'Boulder, CO',state:'Colorado',region:'Mountain West',isPublic:true,reqGPA:3.3,reqTest:1220,reqAP:3,acceptRate:80,costK:40,costInState:16,tags:['Outdoor lifestyle','Research',major],vibes:['research','academics','clubs','campus','social'] },
+    { name:'University of Florida',loc:'Gainesville, FL',state:'Florida',region:'Southeast',isPublic:true,reqGPA:3.8,reqTest:1320,reqAP:5,acceptRate:31,costK:24,costInState:10,tags:['SEC flagship','Research',major],vibes:['research','academics','sports','social','career'] },
+    { name:'University of North Carolina',loc:'Chapel Hill, NC',state:'North Carolina',region:'Southeast',isPublic:true,reqGPA:3.9,reqTest:1380,reqAP:7,acceptRate:19,costK:36,costInState:12,tags:['Top public','Research',major],vibes:['research','academics','sports','campus','career'] },
+    { name:'NC State University',loc:'Raleigh, NC',state:'North Carolina',region:'Southeast',isPublic:true,reqGPA:3.7,reqTest:1290,reqAP:5,acceptRate:47,costK:29,costInState:13,tags:['STEM focus','Research Triangle',major],vibes:['research','academics','career','campus'] },
+    { name:'Virginia Tech',loc:'Blacksburg, VA',state:'Virginia',region:'Southeast',isPublic:true,reqGPA:3.7,reqTest:1280,reqAP:5,acceptRate:67,costK:35,costInState:16,tags:['Engineering','College town',major],vibes:['academics','research','career','sports','campus'] },
+    { name:'University of Virginia',loc:'Charlottesville, VA',state:'Virginia',region:'Southeast',isPublic:true,reqGPA:3.9,reqTest:1420,reqAP:8,acceptRate:19,costK:54,costInState:18,tags:['Top public','Historic campus',major],vibes:['academics','research','career','social','campus'] },
+    { name:'Ohio State University',loc:'Columbus, OH',state:'Ohio',region:'Midwest',isPublic:true,reqGPA:3.6,reqTest:1290,reqAP:5,acceptRate:53,costK:36,costInState:15,tags:['Big Ten','Large campus',major],vibes:['sports','research','academics','social','career'] },
+    { name:'University of Wisconsin–Madison',loc:'Madison, WI',state:'Wisconsin',region:'Midwest',isPublic:true,reqGPA:3.7,reqTest:1320,reqAP:5,acceptRate:49,costK:40,costInState:16,tags:['Top research','Madison culture',major],vibes:['research','academics','social','sports','clubs'] },
+    { name:'University of Illinois Urbana-Champaign',loc:'Champaign, IL',state:'Illinois',region:'Midwest',isPublic:true,reqGPA:3.7,reqTest:1320,reqAP:6,acceptRate:45,costK:34,costInState:17,tags:['Top CS & engineering',major,'Big Ten'],vibes:['academics','research','career','diversity'] },
+    { name:'University of Texas Austin',loc:'Austin, TX',state:'Texas',region:'Southwest',isPublic:true,reqGPA:3.7,reqTest:1290,reqAP:6,acceptRate:31,costK:32,costInState:13,tags:['Austin culture','Big 12',major],vibes:['academics','research','social','city','career'] },
+    { name:'Texas A&M University',loc:'College Station, TX',state:'Texas',region:'Southwest',isPublic:true,reqGPA:3.6,reqTest:1230,reqAP:4,acceptRate:63,costK:28,costInState:12,tags:['Engineering focus','Traditions',major],vibes:['academics','career','campus','sports'] },
+    { name:'University of Houston',loc:'Houston, TX',state:'Texas',region:'Southwest',isPublic:true,reqGPA:3.2,reqTest:1120,reqAP:3,acceptRate:64,costK:24,costInState:11,tags:['Urban campus','Diverse',major],vibes:['diversity','city','academics','career'] },
+    { name:'University of Maryland',loc:'College Park, MD',state:'Maryland',region:'Northeast',isPublic:true,reqGPA:3.7,reqTest:1320,reqAP:5,acceptRate:44,costK:38,costInState:17,tags:['Big Ten','DC proximity',major],vibes:['research','academics','diversity','career','city'] },
+    { name:'Penn State University',loc:'State College, PA',state:'Pennsylvania',region:'Northeast',isPublic:true,reqGPA:3.6,reqTest:1260,reqAP:5,acceptRate:54,costK:42,costInState:22,tags:['Big Ten network','Alumni network',major],vibes:['sports','academics','social','Greek','career'] },
+    { name:'University of Pittsburgh',loc:'Pittsburgh, PA',state:'Pennsylvania',region:'Northeast',isPublic:true,reqGPA:3.5,reqTest:1280,reqAP:5,acceptRate:58,costK:37,costInState:19,tags:['Research university','City campus',major],vibes:['research','academics','city','career'] },
+    { name:'University of Minnesota Twin Cities',loc:'Minneapolis, MN',state:'Minnesota',region:'Midwest',isPublic:true,reqGPA:3.5,reqTest:1270,reqAP:4,acceptRate:77,costK:33,costInState:16,tags:['Big Ten','Urban campus',major],vibes:['research','academics','city','diversity','clubs'] },
+    { name:'Michigan State University',loc:'East Lansing, MI',state:'Michigan',region:'Midwest',isPublic:true,reqGPA:3.4,reqTest:1200,reqAP:3,acceptRate:71,costK:39,costInState:15,tags:['Big Ten','Campus life',major],vibes:['sports','academics','social','campus','research'] },
+    { name:'Purdue University',loc:'West Lafayette, IN',state:'Indiana',region:'Midwest',isPublic:true,reqGPA:3.5,reqTest:1250,reqAP:4,acceptRate:62,costK:35,costInState:11,tags:['Top STEM','Career placement',major],vibes:['academics','research','career'] },
+    { name:'Tulane University',loc:'New Orleans, LA',state:'Louisiana',region:'Southeast',isPublic:false,reqGPA:3.6,reqTest:1340,reqAP:5,acceptRate:13,costK:63,tags:['New Orleans',major,'Vibrant city'],vibes:['social','city','diversity','academics','clubs'] },
+    { name:'Occidental College',loc:'Los Angeles, CA',state:'California',region:'West Coast',isPublic:false,isLibArts:true,reqGPA:3.5,reqTest:1320,reqAP:5,acceptRate:41,costK:65,tags:['Liberal arts','LA access',major],vibes:['academics','diversity','city','clubs','research'] },
+    { name:'Lewis & Clark College',loc:'Portland, OR',state:'Oregon',region:'West Coast',isPublic:false,isLibArts:true,reqGPA:3.5,reqTest:1280,reqAP:4,acceptRate:77,costK:62,tags:['Liberal arts','Portland',major],vibes:['academics','diversity','clubs','city'] },
+    { name:'University of Puget Sound',loc:'Tacoma, WA',state:'Washington',region:'West Coast',isPublic:false,isLibArts:true,reqGPA:3.3,reqTest:1200,reqAP:3,acceptRate:84,costK:58,tags:['Liberal arts','Pacific Northwest',major],vibes:['academics','clubs','campus'] },
+    { name:'Willamette University',loc:'Salem, OR',state:'Oregon',region:'West Coast',isPublic:false,isLibArts:true,reqGPA:3.3,reqTest:1200,reqAP:3,acceptRate:86,costK:57,tags:['Liberal arts','Oregon',major],vibes:['academics','clubs','campus'] },
+    { name:'Gonzaga University',loc:'Spokane, WA',state:'Washington',region:'West Coast',isPublic:false,reqGPA:3.5,reqTest:1230,reqAP:4,acceptRate:71,costK:55,tags:['Jesuit','Campus life',major],vibes:['academics','campus','sports','clubs'] },
+    { name:'University of Denver',loc:'Denver, CO',state:'Colorado',region:'Mountain West',isPublic:false,reqGPA:3.5,reqTest:1270,reqAP:5,acceptRate:74,costK:60,tags:['Ski culture','Business',major],vibes:['academics','career','social','campus'] },
+    { name:'Elon University',loc:'Elon, NC',state:'North Carolina',region:'Southeast',isPublic:false,reqGPA:3.4,reqTest:1200,reqAP:3,acceptRate:72,costK:52,tags:['Beautiful campus','Business',major],vibes:['campus','social','career','academics'] },
+    { name:'Furman University',loc:'Greenville, SC',state:'South Carolina',region:'Southeast',isPublic:false,isLibArts:true,reqGPA:3.5,reqTest:1250,reqAP:4,acceptRate:66,costK:57,tags:['Liberal arts','Beautiful campus',major],vibes:['academics','campus','clubs','research'] },
+    { name:'Rhodes College',loc:'Memphis, TN',state:'Tennessee',region:'Southeast',isPublic:false,isLibArts:true,reqGPA:3.5,reqTest:1270,reqAP:4,acceptRate:44,costK:57,tags:['Liberal arts','Memphis',major],vibes:['academics','campus','clubs','diversity'] },
+    { name:'Trinity University',loc:'San Antonio, TX',state:'Texas',region:'Southwest',isPublic:false,isLibArts:true,reqGPA:3.5,reqTest:1290,reqAP:5,acceptRate:32,costK:52,tags:['Liberal arts','TX city access',major],vibes:['academics','campus','clubs','city'] },
+    { name:'Butler University',loc:'Indianapolis, IN',state:'Indiana',region:'Midwest',isPublic:false,reqGPA:3.4,reqTest:1200,reqAP:3,acceptRate:71,costK:50,tags:['Pharmacy','Business',major],vibes:['academics','campus','sports','career'] },
+    { name:'DePaul University',loc:'Chicago, IL',state:'Illinois',region:'Midwest',isPublic:false,reqGPA:3.2,reqTest:1120,reqAP:2,acceptRate:72,costK:48,tags:['Chicago access',major,'Urban campus'],vibes:['city','diversity','academics','career'] },
+    { name:'Loyola University Chicago',loc:'Chicago, IL',state:'Illinois',region:'Midwest',isPublic:false,reqGPA:3.3,reqTest:1160,reqAP:3,acceptRate:72,costK:52,tags:['Jesuit','Lakefront campus',major],vibes:['academics','city','diversity','clubs'] },
+    { name:'Marquette University',loc:'Milwaukee, WI',state:'Wisconsin',region:'Midwest',isPublic:false,reqGPA:3.4,reqTest:1200,reqAP:3,acceptRate:80,costK:53,tags:['Jesuit','Urban campus',major],vibes:['academics','campus','sports','city'] },
+    { name:'Fordham University',loc:'New York, NY',state:'New York',region:'Northeast',isPublic:false,reqGPA:3.5,reqTest:1270,reqAP:5,acceptRate:46,costK:62,tags:['Jesuit','NYC access',major],vibes:['city','academics','diversity','career'] },
+    { name:'Boston University',loc:'Boston, MA',state:'Massachusetts',region:'Northeast',isPublic:false,reqGPA:3.7,reqTest:1380,reqAP:6,acceptRate:19,costK:65,tags:['Boston',major,'Research'],vibes:['research','academics','city','career','diversity'] },
+    { name:'Northeastern University',loc:'Boston, MA',state:'Massachusetts',region:'Northeast',isPublic:false,reqGPA:3.7,reqTest:1440,reqAP:7,acceptRate:7,costK:66,tags:['Co-op programs','Boston',major],vibes:['career','academics','city','research','diversity'] },
+    { name:'NYU',loc:'New York, NY',state:'New York',region:'Northeast',isPublic:false,reqGPA:3.7,reqTest:1420,reqAP:7,acceptRate:13,costK:67,tags:['NYC','Arts & culture',major],vibes:['city','arts','diversity','academics','career'] },
+    { name:'Syracuse University',loc:'Syracuse, NY',state:'New York',region:'Northeast',isPublic:false,reqGPA:3.5,reqTest:1250,reqAP:4,acceptRate:60,costK:60,tags:['Communications','D1 sports',major],vibes:['sports','academics','social','arts'] },
+    { name:'George Washington University',loc:'Washington D.C.',state:'Washington D.C.',region:'Northeast',isPublic:false,reqGPA:3.7,reqTest:1370,reqAP:6,acceptRate:43,costK:64,tags:['DC access','Politics',major],vibes:['city','academics','career','diversity','clubs'] },
+    { name:'American University',loc:'Washington D.C.',state:'Washington D.C.',region:'Northeast',isPublic:false,reqGPA:3.5,reqTest:1270,reqAP:4,acceptRate:35,costK:59,tags:['DC access','International affairs',major],vibes:['city','academics','diversity','career','clubs'] },
+    { name:'Dickinson College',loc:'Carlisle, PA',state:'Pennsylvania',region:'Northeast',isPublic:false,isLibArts:true,reqGPA:3.5,reqTest:1260,reqAP:5,acceptRate:46,costK:61,tags:['Liberal arts','Sustainability',major],vibes:['academics','clubs','campus','diversity'] },
+    { name:'Macalester College',loc:'St. Paul, MN',state:'Minnesota',region:'Midwest',isPublic:false,isLibArts:true,reqGPA:3.6,reqTest:1370,reqAP:6,acceptRate:33,costK:65,tags:['Liberal arts','International focus',major],vibes:['academics','diversity','clubs','research'] },
+    { name:'University of Rochester',loc:'Rochester, NY',state:'New York',region:'Northeast',isPublic:false,reqGPA:3.7,reqTest:1430,reqAP:6,acceptRate:34,costK:64,tags:['Research','Music',major],vibes:['research','academics','arts','career'] },
+    { name:'Case Western Reserve University',loc:'Cleveland, OH',state:'Ohio',region:'Midwest',isPublic:false,reqGPA:3.8,reqTest:1470,reqAP:7,acceptRate:27,costK:63,tags:['Top STEM','Research',major],vibes:['research','academics','career'] },
+
+    // ═══ REACH-RANGE SCHOOLS (reqGPA 3.8–4.0, reqTest 1380–1580) ═══
+    { name:'UCLA',loc:'Los Angeles, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:4.0,reqTest:1440,reqAP:9,acceptRate:11,costK:38,costInState:15,tags:['Elite public','LA access',major],vibes:['research','academics','diversity','career','city'] },
+    { name:'UC Berkeley',loc:'Berkeley, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:4.0,reqTest:1450,reqAP:9,acceptRate:14,costK:38,costInState:15,tags:['#1 public','Research',major],vibes:['research','academics','diversity','career','city'] },
+    { name:'UC San Diego',loc:'La Jolla, CA',state:'California',region:'West Coast',isPublic:true,reqGPA:3.9,reqTest:1410,reqAP:8,acceptRate:24,costK:37,costInState:15,tags:['Research','STEM',major],vibes:['research','academics','career','campus'] },
+    { name:'Harvard University',loc:'Cambridge, MA',state:'Massachusetts',region:'Northeast',isPublic:false,reqGPA:4.0,reqTest:1560,reqAP:12,acceptRate:4,costK:82,tags:['#1-ranked','Full need-based aid','Global network'],vibes:['research','academics','career','diversity','clubs'] },
+    { name:'Stanford University',loc:'Palo Alto, CA',state:'California',region:'West Coast',isPublic:false,reqGPA:4.0,reqTest:1560,reqAP:12,acceptRate:4,costK:80,tags:['Silicon Valley','#1 ranked',major],vibes:['research','academics','career','diversity','campus'] },
+    { name:'MIT',loc:'Cambridge, MA',state:'Massachusetts',region:'Northeast',isPublic:false,reqGPA:4.0,reqTest:1570,reqAP:12,acceptRate:4,costK:59,tags:['#1 STEM','Research','Innovation'],vibes:['research','academics','career'] },
+    { name:'Caltech',loc:'Pasadena, CA',state:'California',region:'West Coast',isPublic:false,reqGPA:4.0,reqTest:1580,reqAP:12,acceptRate:4,costK:60,tags:['#1 engineering','Tiny campus','Research'],vibes:['research','academics'] },
+    { name:'Princeton University',loc:'Princeton, NJ',state:'New Jersey',region:'Northeast',isPublic:false,reqGPA:4.0,reqTest:1560,reqAP:11,acceptRate:5,costK:57,tags:['Ivy League','Full aid','Undergrad focus'],vibes:['academics','research','career','campus'] },
+    { name:'Yale University',loc:'New Haven, CT',state:'Connecticut',region:'Northeast',isPublic:false,reqGPA:4.0,reqTest:1550,reqAP:11,acceptRate:5,costK:64,tags:['Ivy League','Liberal arts','Research'],vibes:['academics','research','arts','career','clubs'] },
+    { name:'Columbia University',loc:'New York, NY',state:'New York',region:'Northeast',isPublic:false,reqGPA:4.0,reqTest:1540,reqAP:10,acceptRate:4,costK:68,tags:['Ivy League','NYC','Core curriculum'],vibes:['academics','city','diversity','career','research'] },
+    { name:'UPenn / Wharton',loc:'Philadelphia, PA',state:'Pennsylvania',region:'Northeast',isPublic:false,reqGPA:4.0,reqTest:1530,reqAP:10,acceptRate:7,costK:66,tags:['Ivy League','Business',major],vibes:['academics','career','research','city','diversity'] },
+    { name:'Brown University',loc:'Providence, RI',state:'Rhode Island',region:'Northeast',isPublic:false,reqGPA:3.9,reqTest:1520,reqAP:9,acceptRate:5,costK:65,tags:['Open curriculum','Ivy League','Creative'],vibes:['academics','arts','diversity','clubs','campus'] },
+    { name:'Dartmouth College',loc:'Hanover, NH',state:'New Hampshire',region:'Northeast',isPublic:false,reqGPA:3.9,reqTest:1520,reqAP:9,acceptRate:6,costK:63,tags:['Ivy League','Small community','D1'],vibes:['academics','sports','campus','career'] },
+    { name:'Cornell University',loc:'Ithaca, NY',state:'New York',region:'Northeast',isPublic:false,reqGPA:3.9,reqTest:1510,reqAP:9,acceptRate:11,costK:63,tags:['Ivy League',major,'Research'],vibes:['research','academics','career','campus','diversity'] },
+    { name:'Duke University',loc:'Durham, NC',state:'North Carolina',region:'Southeast',isPublic:false,reqGPA:3.9,reqTest:1510,reqAP:9,acceptRate:8,costK:65,tags:['World-class faculty',major,'D1'],vibes:['research','academics','sports','career','campus'] },
+    { name:'Northwestern University',loc:'Evanston, IL',state:'Illinois',region:'Midwest',isPublic:false,reqGPA:4.0,reqTest:1520,reqAP:9,acceptRate:7,costK:84,tags:['World-class faculty','Research','Chicago'],vibes:['research','academics','career','city','arts'] },
+    { name:'Johns Hopkins University',loc:'Baltimore, MD',state:'Maryland',region:'Northeast',isPublic:false,reqGPA:3.9,reqTest:1530,reqAP:9,acceptRate:8,costK:63,tags:['#1 research','Pre-med','STEM'],vibes:['research','academics','career'] },
+    { name:'Vanderbilt University',loc:'Nashville, TN',state:'Tennessee',region:'Southeast',isPublic:false,reqGPA:3.9,reqTest:1510,reqAP:9,acceptRate:9,costK:68,tags:['Elite academics','Nashville',major],vibes:['academics','research','career','social','city'] },
+    { name:'Rice University',loc:'Houston, TX',state:'Texas',region:'Southwest',isPublic:false,reqGPA:3.9,reqTest:1520,reqAP:9,acceptRate:9,costK:57,tags:['Small & elite','Research',major],vibes:['research','academics','career','campus'] },
+    { name:'University of Chicago',loc:'Chicago, IL',state:'Illinois',region:'Midwest',isPublic:false,reqGPA:4.0,reqTest:1550,reqAP:10,acceptRate:6,costK:67,tags:['Rigorous academics','Research','Urban campus'],vibes:['academics','research','city','clubs'] },
+    { name:'Emory University',loc:'Atlanta, GA',state:'Georgia',region:'Southeast',isPublic:false,reqGPA:3.8,reqTest:1490,reqAP:8,acceptRate:13,costK:64,tags:['Pre-med','Research','Atlanta'],vibes:['research','academics','career','city','diversity'] },
+    { name:'Georgetown University',loc:'Washington D.C.',state:'Washington D.C.',region:'Northeast',isPublic:false,reqGPA:3.9,reqTest:1490,reqAP:8,acceptRate:14,costK:62,tags:['Politics','Global connections',major],vibes:['academics','career','city','diversity','clubs'] },
+    { name:'Tufts University',loc:'Medford, MA',state:'Massachusetts',region:'Northeast',isPublic:false,reqGPA:3.8,reqTest:1490,reqAP:8,acceptRate:11,costK:65,tags:['Selective','Research',major],vibes:['research','academics','diversity','city','clubs'] },
+    { name:'Carnegie Mellon University',loc:'Pittsburgh, PA',state:'Pennsylvania',region:'Northeast',isPublic:false,reqGPA:3.9,reqTest:1530,reqAP:9,acceptRate:11,costK:64,tags:['Top CS & engineering','Creative programs',major],vibes:['research','academics','career','arts'] },
+    { name:'Washington Univ. in St. Louis',loc:'St. Louis, MO',state:'Missouri',region:'Midwest',isPublic:false,reqGPA:3.9,reqTest:1530,reqAP:9,acceptRate:11,costK:66,tags:['Top medical / law','Research','Merit aid'],vibes:['research','academics','career'] },
+    { name:'University of Notre Dame',loc:'Notre Dame, IN',state:'Indiana',region:'Midwest',isPublic:false,reqGPA:3.9,reqTest:1490,reqAP:8,acceptRate:13,costK:62,tags:['Elite liberal arts','Strong alumni','D1'],vibes:['academics','sports','campus','career','clubs'] },
+    { name:'Williams College',loc:'Williamstown, MA',state:'Massachusetts',region:'Northeast',isPublic:false,isLibArts:true,reqGPA:3.9,reqTest:1520,reqAP:9,acceptRate:9,costK:65,tags:['#1 liberal arts','Small class sizes',major],vibes:['academics','research','campus','clubs'] },
+    { name:'Amherst College',loc:'Amherst, MA',state:'Massachusetts',region:'Northeast',isPublic:false,isLibArts:true,reqGPA:3.9,reqTest:1510,reqAP:9,acceptRate:9,costK:65,tags:['Elite liberal arts','Full aid',major],vibes:['academics','research','campus','diversity','clubs'] },
+    { name:'Pomona College',loc:'Claremont, CA',state:'California',region:'West Coast',isPublic:false,isLibArts:true,reqGPA:3.9,reqTest:1510,reqAP:9,acceptRate:7,costK:65,tags:['#1 liberal arts West','Small campus',major],vibes:['academics','research','campus','diversity','clubs'] },
+    { name:'Swarthmore College',loc:'Swarthmore, PA',state:'Pennsylvania',region:'Northeast',isPublic:false,isLibArts:true,reqGPA:3.9,reqTest:1510,reqAP:9,acceptRate:9,costK:64,tags:['Elite liberal arts','Full aid',major],vibes:['academics','research','campus','clubs','diversity'] },
+    { name:'Bowdoin College',loc:'Brunswick, ME',state:'Maine',region:'Northeast',isPublic:false,isLibArts:true,reqGPA:3.9,reqTest:1500,reqAP:8,acceptRate:9,costK:64,tags:['Elite liberal arts','New England',major],vibes:['academics','research','campus','clubs','sports'] },
+    { name:'Georgia Tech',loc:'Atlanta, GA',state:'Georgia',region:'Southeast',isPublic:true,reqGPA:4.0,reqTest:1480,reqAP:8,acceptRate:17,costK:33,costInState:14,tags:['#1 engineering South','Atlanta',major],vibes:['research','academics','career','city'] },
+    { name:'University of Michigan',loc:'Ann Arbor, MI',state:'Michigan',region:'Midwest',isPublic:true,reqGPA:3.9,reqTest:1450,reqAP:8,acceptRate:20,costK:56,costInState:17,tags:['Elite public','Big Ten',major],vibes:['research','academics','sports','career','social'] },
+  ];
+
+  /* ══════════════════════════════════════════════
+     DYNAMIC SCORING AND TIERING
+     EC strength affects both tier assignment and admit probability.
+     Selective schools (reqGPA >= 3.5) treat weak ECs as a hard barrier —
+     even a 4.0 student with no ECs is a reach at schools like UCLA or Duke.
+  ══════════════════════════════════════════════ */
+
+  // Score every school
+  const scored = db.map(c => ({ ...c, _raw: scoreCollege(c) }));
+
+  // Define EC thresholds by school selectivity tier
+  // These are the minimum ecStrength scores needed to be "competitive" at each level
+  const EC_FLOOR = {
+    elite:      70,  // reqGPA >= 3.9 (Ivies, MIT, Stanford, etc.)
+    highlySelective: 50,  // reqGPA >= 3.7 (UCLA, Michigan, Georgetown, etc.)
+    selective:  30,  // reqGPA >= 3.4 (UNC, Vanderbilt, Tulane, etc.)
+    moderate:   12,  // reqGPA >= 3.0 (many state flagships)
+    open:        0,  // reqGPA < 3.0 (open-enrollment / less selective)
+  };
+
+  function getECFloor(reqGPA) {
+    if (reqGPA >= 3.9) return EC_FLOOR.elite;
+    if (reqGPA >= 3.7) return EC_FLOOR.highlySelective;
+    if (reqGPA >= 3.4) return EC_FLOOR.selective;
+    if (reqGPA >= 3.0) return EC_FLOOR.moderate;
+    return EC_FLOOR.open;
+  }
+
+  scored.forEach(c => {
+    const gpaGap  = gpa - c.reqGPA;
+    const testGap = effectiveTest - c.reqTest;
+    const gpaProx  = gpaGap  >= 0 ? Math.min(1, 1 + gpaGap * 0.08)  : Math.max(0, 1 + gpaGap * 0.55);
+    const testProx = testGap >= 0 ? Math.min(1, 1 + testGap / 600)  : Math.max(0, 1 + testGap / 300);
+    const academicProxy = (gpaProx + testProx) / 2;
+
+    // EC deficit: how far below the floor are they for this school?
+    const ecFloor = getECFloor(c.reqGPA);
+    const ecDeficit = Math.max(0, ecFloor - ecStrength);
+    // Normalize deficit to a 0–1 penalty (0 = meets floor, 1 = severely below)
+    const ecPenalty = ecFloor > 0 ? Math.min(1, ecDeficit / ecFloor) : 0;
+
+    // Combined admit proxy: academic stats MINUS ec penalty
+    // EC penalty can push a student down by up to 0.4 (enough to shift a safety to reach)
+    const admitProxy = Math.max(0, academicProxy - ecPenalty * 0.4);
+
+    // Tier assignment: uses penalized proxy, so weak ECs push schools to higher tiers
+    if      (admitProxy >= 0.88) c.tier = 'safety';
+    else if (admitProxy >= 0.65) c.tier = 'target';
+    else                          c.tier = 'reach';
+
+    // Admit probability: same formula but also penalized by EC deficit
+    const ar = (c.acceptRate || 50) / 100;
+    const rawAdmit = Math.pow(admitProxy, 0.6) * ar * 1.8;
+    c.admitPct = Math.min(97, Math.max(1, Math.round(rawAdmit * 100)));
+
+    // EC warning flag: show on card if ecStrength is meaningfully below the floor
+    c.ecWarning = ecDeficit > 15;
+  });
+
+  // Cap matchPct for schools where EC deficit is severe — even a great overall
+  // score shouldn't show 85% match if your ECs are far below what the school expects
+  scored.forEach(c => {
+    const ecFloor = getECFloor(c.reqGPA);
+    const ecDeficit = Math.max(0, ecFloor - ecStrength);
+    // Base match from raw score (35–98 range)
+    let matchPct = Math.round(35 + c._raw * 63);
+    // If EC deficit > 20%, cap the match score proportionally
+    if (ecDeficit > 0 && ecFloor > 0) {
+      const capFactor = Math.max(0.5, 1 - (ecDeficit / ecFloor) * 0.45);
+      matchPct = Math.round(matchPct * capFactor);
+    }
+    c.matchPct = Math.max(10, matchPct);
+  });
+
+  // How many total schools to show
+  const countMap = { '1–3':3, '4–6':6, '7–10':10, '11–15':15, '16–20':20, '20+':24 };
+  const targetCount = countMap[a.applyCount] || 8;
+  const wantSafety = Math.max(1, Math.round(targetCount * 0.25));
+  const wantReach  = Math.max(1, Math.round(targetCount * 0.30));
+  const wantTarget = Math.max(1, targetCount - wantSafety - wantReach);
+
+  // Pick top N from each dynamic tier
+  const safeties = scored.filter(c=>c.tier==='safety').sort((a,b)=>b.matchPct-a.matchPct).slice(0,wantSafety);
+  const targets  = scored.filter(c=>c.tier==='target').sort((a,b)=>b.matchPct-a.matchPct).slice(0,wantTarget);
+  const reaches  = scored.filter(c=>c.tier==='reach' ).sort((a,b)=>b.matchPct-a.matchPct).slice(0,wantReach);
+
+  // Best Match = single highest scoring school across all tiers
+  const allSelected = [...safeties, ...targets, ...reaches];
+  const bestMatchName = allSelected.length
+    ? allSelected.reduce((best,c) => c.matchPct > best.matchPct ? c : best).name
+    : null;
+
+  const pool = [...targets, ...safeties, ...reaches];
+  S.matches = pool;
+
+  const stateLabel = homeState ? ` · From ${homeState}` : '';
+  const countLabel = a.applyCount
+    ? ` · ${pool.length} colleges matched (you said you'd apply to ${a.applyCount})`
+    : ` · ${pool.length} colleges matched`;
+  document.getElementById('resultsSubtitle').textContent =
+    `Profile: GPA ${gpa.toFixed(2)}${sat?', SAT '+sat:''}${act?', ACT '+act:''}${stateLabel}${countLabel} across safety, target, and reach.`;
+
+  const list = document.getElementById('matchList');
+  list.innerHTML = pool.map(m => {
+    const isBest = m.name === bestMatchName;
+    const tier   = m.tier;
+    const circ   = 2 * Math.PI * 28;
+    const dash   = circ * (1 - m.matchPct / 100);
+    const col    = tier==='safety'?'var(--sage)':tier==='target'?'var(--sky)':'var(--coral)';
+    const ribLabel = tier==='safety'?'Safety':tier==='target'?'Target':'Reach';
+    const effectiveCostDisplay = (m.isPublic && wantInState && m.state===homeState && m.costInState)
+      ? m.costInState : m.costK;
+    return `
+      <div class="match-card${isBest?' best':''}">
+        <div class="match-ribbon ${tier}${isBest?' best-tag':''}">${ribLabel}${isBest?' · Best Match':''}</div>
+        ${m.ecWarning ? `<div style="background:rgba(201,92,74,0.08);border-bottom:1px solid rgba(201,92,74,0.2);padding:6px 16px;font-size:0.72rem;color:var(--coral);display:flex;align-items:center;gap:6px;">⚠️ This school typically expects stronger extracurriculars — bolster your ECs to improve your odds</div>` : ''}
+        <div class="match-body">
+          <div class="match-info">
+            <div class="match-name">${m.name}</div>
+            <div class="match-loc">📍 ${m.loc}</div>
+            <div class="match-tags">${m.tags.map(t=>`<span class="match-tag">${t}</span>`).join('')}</div>
+            <div class="match-meta">
+              <div class="match-meta-item">Cost: <strong>~$${effectiveCostDisplay}k/yr</strong></div>
+              <div class="match-meta-item">Accepts: <strong>${m.acceptRate}% overall</strong></div>
+              <div class="match-meta-item">Your odds: <strong style="color:${m.admitPct>=60?'var(--sage)':m.admitPct>=30?'#b5791f':'var(--coral)'}">${m.admitPct}% est.</strong></div>
+            </div>
+          </div>
+          <div class="match-score-wrap">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="28" fill="none" stroke="var(--paper-dark)" stroke-width="5.5"/>
+              <circle cx="36" cy="36" r="28" fill="none" stroke="${col}" stroke-width="5.5"
+                stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dash.toFixed(2)}"
+                transform="rotate(-90 36 36)" stroke-linecap="round"/>
+              <text x="36" y="33" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="${col}">${m.matchPct}%</text>
+              <text x="36" y="46" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="8" fill="var(--muted-light)">match</text>
+            </svg>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ─────────────────────────────────────────────
+   PRO
+───────────────────────────────────────────── */
+const STRIPE_URL = 'https://buy.stripe.com/test_9B63cvgXW40M3Ue6qq0sU01';
+
+function unlockPro() {
+  window.open(STRIPE_URL, '_blank');
+}
+
+function activatePro() {
+  S.proUnlocked = true;
+  goPage('pro-content');
+  renderProTab('essay');
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProTab(tab);
+}
+
+function renderProTab(tab) {
+  S.activeProTab = tab;
+  const el = document.getElementById('proTabBody');
+
+  if (tab === 'activities') {
+    renderActivities(el);
+    return;
+  }
+
+  if (tab === 'supplemental') {
+    renderSupplementalTab(el);
+    return;
+  }
+
+  const a = S.answers;
+  const gpaStr    = a.gpa || 'N/A';
+  const majorStr  = a.major || 'undecided';
+  const actsStr   = (a.activities || []).join(', ') || 'N/A';
+  const ldStr     = (a.leadership || []).join(', ') || 'N/A';
+  const apStr     = (a.apCourses || []).join(', ') || (a.ap ? `${a.ap} AP/IB courses` : 'N/A');
+  const matchNames = S.matches.map(m => m.name).join(', ') || 'various schools';
+  const reachNames = S.matches.filter(m => m.type === 'reach').map(m => m.name).join(', ') || 'various reach schools';
+
+  const cfgs = {
+    essay: {
+      title: 'Essay Coach',
+      sub: 'Common App personal statement coaching',
+      sys: `You are an expert college admissions essay coach inside CampusCompass CollegePro. You are working with a high school student applying to college.
+
+Student profile:
+- GPA: ${gpaStr} | Major interest: ${majorStr}
+- Activities: ${actsStr}
+- Leadership/Awards: ${ldStr}
+- AP/IB courses: ${apStr}
+- Target colleges: ${matchNames}
+- Reach schools: ${reachNames}
+
+YOUR APPROACH FOR ESSAY REVIEW:
+1. FIRST, understand what the student is trying to convey before giving feedback. Ask clarifying questions if their intent is unclear.
+2. GRAMMAR & MECHANICS: Always flag grammatical errors, awkward phrasing, run-on sentences, comma splices, and unclear pronoun references. Be specific — quote the exact line and show a corrected version.
+3. TOPIC ASSESSMENT: After understanding their essay topic, honestly evaluate whether it is compelling and differentiated enough for their target schools. Common weak topics include: sports injury comebacks, mission trips, immigrant parent hardship (if not deeply personal), moving to a new school.
+4. IF THE TOPIC IS TOO GENERIC OR WEAK for their reach schools, tell them directly but kindly. Then ask them 3–4 specific questions about their life, passions, or a defining moment — use their activities and background to probe for a stronger story. Suggest 2–3 alternative essay angles based on what they share.
+5. VOICE: Protect the student's authentic voice. Don't make it sound overly polished or adult. Flag if it sounds like it was written by ChatGPT.
+6. Always end feedback with a clear, numbered action list of what to fix next.
+7. Ask follow-up questions freely — you need to understand this student deeply to give great advice.`,
+      starter: `Hi! I'm your Common App personal statement coach. Before we dive in, I want to make sure I give you feedback that's truly useful — not just surface-level grammar fixes.
+
+To start: **paste your essay draft** (or just your opening paragraph if you're early in the process), and also tell me:
+1. What's the main thing you want the reader to know about you from this essay?
+2. Which reach schools are you most focused on?
+
+If you don't have a draft yet, just tell me what you're thinking of writing about and we'll figure out if it's the right angle together.`,
+    },
+    piq: {
+      title: 'PIQ Wizard',
+      sub: 'UC Personal Insight Question coaching',
+      sys: `You are an expert UC Personal Insight Question (PIQ) coach inside CampusCompass CollegePro. You help high school students write outstanding responses for the UC application.
+
+Student profile:
+- GPA: ${gpaStr} | Major: ${majorStr}
+- Activities: ${actsStr}
+- Leadership/Awards: ${ldStr}
+- AP/IB: ${apStr}
+- UC campuses they're applying to (from matches): ${matchNames}
+
+YOUR APPROACH:
+1. The UC requires students to answer 4 of 8 prompts, max 350 words each.
+2. Help them strategically choose which 4 prompts showcase their UNIQUE strengths.
+3. For each PIQ, ask: what specific story or experience are they drawing on? Vague PIQs fail.
+4. GRAMMAR: Flag any grammatical errors with the exact quote and correction.
+5. TOPIC STRENGTH: Be honest if a response is too generic for competitive UC campuses (Berkeley, UCLA). Ask probing follow-up questions to draw out more specific, vivid details.
+6. Help them find the story within the story — the concrete, sensory, specific moment that brings their response to life.
+7. Ask follow-up questions freely. These students need a thoughtful mentor, not just a grammar checker.`,
+      starter: `Welcome to PIQ Wizard! The UC system asks you to respond to 4 of these 8 prompts (350 words max each):
+
+1. Leadership
+2. Creative side
+3. Greatest talent or skill
+4. Educational opportunity or barrier you've faced
+5. Significant challenge or failure
+6. What makes you who you are
+7. Community or school you've contributed to
+8. What matters most to you
+
+**Which UC campuses are you applying to?** And do you want help choosing which 4 prompts fit your story best, or do you already have a draft you'd like me to review?`,
+    },
+    roadmap: {
+      title: 'Reach School Roadmap',
+      sub: 'Strategic game plan for your dream school',
+      sys: `You are an expert college admissions strategist inside CampusCompass CollegePro. You help high school students build a strategic plan to get into their reach schools.
+
+Student profile:
+- GPA: ${gpaStr} | SAT: ${a.sat || 'N/A'} | ACT: ${a.act || 'N/A'}
+- Major: ${majorStr}
+- Activities: ${actsStr}
+- Leadership/Awards: ${ldStr}
+- AP/IB courses: ${apStr}
+- Current matches: ${matchNames}
+- Reach schools: ${reachNames}
+
+YOUR APPROACH:
+1. Be direct and honest about gaps. Don't sugarcoat.
+2. Ask which specific reach school they want to focus on before giving a roadmap.
+3. For each school, explain: what does a successful applicant look like? Where does this student fall short? What's the 1–2 year plan to close the gap?
+4. Ask questions about their timeline (grade, graduation year) and what they've already done.
+5. Give specific, actionable steps — not generic advice like "get better grades."
+6. If their stats make a school essentially impossible, be honest and redirect energy productively.`,
+      starter: `Let's build your reach school game plan — and I'll be straight with you about what it'll actually take.
+
+Before I give you a roadmap, I need to know:
+1. **Which reach school** are you most focused on?
+2. **What grade are you in** right now?
+3. Is there anything specific about your application you're already worried about?
+
+The more specific you are, the more targeted I can make this plan.`,
+    },
+  };
+
+  const cfg = cfgs[tab];
+  if (!S.chatHistory[tab].length) {
+    S.chatHistory[tab] = [{ role: 'assistant', content: cfg.starter }];
+  }
+
+  el.innerHTML = `
+    <div class="chat-box">
+      <div class="chat-topbar">
+        <div class="chat-avatar">AI</div>
+        <div class="chat-head-text">
+          <div class="title">${cfg.title}</div>
+          <div class="sub">${cfg.sub} · Powered by Claude</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMsgs">
+        ${S.chatHistory[tab].map(m => bubbleHTML(m.role, m.content)).join('')}
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" placeholder="Type your message…"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}">
+        <button class="chat-send" id="chatSendBtn" onclick="sendMsg()">Send →</button>
+      </div>
+    </div>`;
+  scrollMsgs();
+}
+
+function renderSupplementalTab(el) {
+  const a = S.answers;
+  const gpaStr   = a.gpa || 'N/A';
+  const majorStr = a.major || 'undecided';
+  const actsStr  = (a.activities || []).join(', ') || 'N/A';
+  const ldStr    = (a.leadership || []).join(', ') || 'N/A';
+  const apStr    = (a.apCourses || []).join(', ') || (a.ap ? `${a.ap} AP/IB courses` : 'N/A');
+  const matchNames = S.matches.map(m => m.name).join(', ') || 'various schools';
+
+  // College picker UI at top
+  const popularColleges = [
+    'Harvard','Yale','Princeton','Stanford','MIT','Columbia','UPenn','Dartmouth',
+    'Brown','Cornell','Duke','Northwestern','Johns Hopkins','Rice','Vanderbilt',
+    'Notre Dame','Georgetown','Emory','USC','UCLA','UC Berkeley','UVA','Michigan',
+    'NYU','Carnegie Mellon','Tufts','Boston University','Wake Forest','Tulane','Amherst',
+  ];
+
+  if (!S.chatHistory['supplemental'].length) {
+    S.chatHistory['supplemental'] = [{
+      role: 'assistant',
+      content: `Hi! I'm your supplemental essay coach — I specialize in school-specific essays beyond the Common App personal statement.\n\nEvery school has different supplements. Common ones include:\n• **"Why [School]?"** — most important, highly specific\n• **Roommate essay** (Stanford, UVA, etc.)\n• **Diversity/community essay**\n• **Major-specific "Why this major?"**\n• **Short answer questions** ("List 5 things about you")\n• **Extracurricular activity descriptions**\n\n**Which college's supplement are you working on?** You can type the school name or pick from the list above. Then paste your draft (or just the prompt) and we'll get into it.`,
+    }];
+  }
+
+  el.innerHTML = `
+    <div style="background:var(--amber-pale);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:14px;display:flex;align-items:flex-start;gap:10px;">
+      <span style="font-size:1rem;flex-shrink:0">🏫</span>
+      <div>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--ink);margin-bottom:4px">Pick a school to focus on (optional)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">${popularColleges.map(c =>
+          `<div class="chip${S.supplementalCollege===c?' single on':''}" style="font-size:0.75rem;padding:5px 12px;" onclick="setSupplementalCollege('${c}',this)">${c}</div>`
+        ).join('')}</div>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+          <input class="chat-input" id="customCollegeInput" placeholder="Or type any school name…" style="border-radius:8px;flex:1;font-size:0.82rem;"
+            value="${S.supplementalCollege && !popularColleges.includes(S.supplementalCollege) ? S.supplementalCollege : ''}"
+            oninput="S.supplementalCollege=this.value">
+        </div>
+      </div>
+    </div>
+    <div class="chat-box">
+      <div class="chat-topbar">
+        <div class="chat-avatar">AI</div>
+        <div class="chat-head-text">
+          <div class="title">Supplemental Essay Coach${S.supplementalCollege ? ' — ' + S.supplementalCollege : ''}</div>
+          <div class="sub">School-specific essay coaching · Powered by Claude</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMsgs">
+        ${S.chatHistory['supplemental'].map(m => bubbleHTML(m.role, m.content)).join('')}
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" placeholder="Paste your prompt, draft, or ask a question…"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}">
+        <button class="chat-send" id="chatSendBtn" onclick="sendMsg()">Send →</button>
+      </div>
+    </div>`;
+  scrollMsgs();
+}
+
+function setSupplementalCollege(name, el) {
+  S.supplementalCollege = name;
+  document.querySelectorAll('#proTabBody .chip').forEach(c => { c.classList.remove('on'); c.classList.add('single'); });
+  el.classList.add('on');
+  // Refresh tab to update header
+  renderSupplementalTab(document.getElementById('proTabBody'));
+}
+
+function renderActivities(el) {
+  const a = S.answers;
+  const major = a.major || 'your field';
+  const acts = [
+    { title: 'Found a nonprofit or community org',          impact: 'hi',  desc: `Starting something from scratch is one of the strongest differentiators for top-20 schools. Shows initiative and leadership simultaneously.`, when: 'Start now — 12+ months before applying' },
+    { title: 'Enter a national competition',                impact: 'hi',  desc: `Look for competitions in ${major}: Science Olympiad, DECA, AMC, Scholastic Art & Writing, FBLA. National recognition carries serious weight.`, when: 'Register this semester' },
+    { title: 'Secure a research internship or lab position',impact: 'hi',  desc: 'Email local professors asking to assist on their research. One meaningful summer in a real lab outweighs years of passive club membership.', when: 'Apply this winter for next summer' },
+    { title: 'Take a dual-enrollment college course',       impact: 'med', desc: 'Signals academic rigor beyond AP. Many community colleges offer free enrollment to high schoolers, and online options are widely available.', when: 'Enroll next semester' },
+    { title: 'Step into a leadership role',                 impact: 'med', desc: 'Move from member to president, editor, captain, or director. Admissions offices weight leadership titles heavily.', when: 'Next election or appointment cycle' },
+    { title: 'Get published or win a writing award',        impact: 'med', desc: 'Submit to Scholastic Writing Awards, local newspapers, or online magazines in your niche. Even one publication signals real-world impact.', when: '3–6 months to build a portfolio' },
+    { title: 'Log 100+ hours of focused volunteer work',    impact: 'med', desc: 'Deep, consistent service in one area beats scattered short-term efforts every time. Pick a cause you care about and commit.', when: 'Start immediately' },
+    { title: 'Earn a real-world credential or certification',impact: 'lo', desc: 'AWS Cloud, Google Data Analytics, Red Cross Instructor — any recognized credential signals concrete skills beyond a GPA.', when: '1–3 months to complete' },
+  ];
+
+  el.innerHTML = `
+    <p class="acts-intro">These are the highest-impact activities to pursue before you apply — ranked specifically for improving your chances at <strong>reach schools</strong> beyond your current matches.</p>
+    <div class="acts-grid">
+      ${acts.map(ac => `
+        <div class="act-card">
+          <div class="act-impact ${ac.impact}">${ac.impact === 'hi' ? '🔥 High impact' : ac.impact === 'med' ? '⭐ Medium impact' : '✅ Nice to have'}</div>
+          <div class="act-title">${ac.title}</div>
+          <div class="act-desc">${ac.desc}</div>
+          <div class="act-when">⏰ ${ac.when}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function bubbleHTML(role, content) {
+  const safe = content.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return `<div class="bubble-row ${role === 'user' ? 'user' : ''}">
+    <div>
+      <div class="bubble ${role === 'assistant' ? 'ai' : 'user'}">${safe}</div>
+      <div class="bubble-meta">${role === 'assistant' ? 'CollegePro AI' : 'You'} · ${time}</div>
+    </div>
+  </div>`;
+}
+
+function scrollMsgs() {
+  const el = document.getElementById('chatMsgs');
+  if (el) el.scrollTop = el.scrollHeight;
+}
+
+async function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const btn   = document.getElementById('chatSendBtn');
+  const text  = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  btn.disabled = true;
+
+  const tab = S.activeProTab;
+  S.chatHistory[tab].push({ role: 'user', content: text });
+
+  const msgsEl = document.getElementById('chatMsgs');
+  msgsEl.innerHTML += bubbleHTML('user', text);
+  msgsEl.innerHTML += `<div class="bubble-row" id="typing-indicator">
+    <div><div class="bubble ai"><span class="typing-dots"><span>•</span><span>•</span><span>•</span></span></div></div>
+  </div>`;
+  scrollMsgs();
+
+  const a = S.answers;
+  const apStr = (a.apCourses || []).join(', ') || (a.ap ? `${a.ap} AP/IB courses` : 'N/A');
+  const scoredActsStr = (a.activityList || []).filter(x => x.name).map(x =>
+    `${x.name}${x.role ? ' ('+x.role+')' : ''}${x._score ? ' [score: '+x._score+'/10]' : ''}`
+  ).join(', ') || 'N/A';
+  const homeState = a.homeState || 'unknown';
+  const systemMap = {
+    essay: `You are an expert college admissions essay coach. Student — GPA: ${a.gpa||'N/A'}, home state: ${homeState}, major: ${a.major||'undecided'}, activities: ${scoredActsStr}, leadership: ${(a.leadership||[]).join(', ')||'N/A'}, AP/IB: ${apStr}, target schools: ${S.matches.map(m=>m.name).join(', ')||'various'}.
+
+ESSAY COACHING RULES:
+1. Understand what the student is trying to say before critiquing. Ask if unclear.
+2. FLAG GRAMMAR: Quote the exact problematic line, then show the corrected version. Be specific.
+3. ASSESS TOPIC STRENGTH honestly. If the topic is too generic for their reach schools (sports comeback, mission trip, moving schools, immigrant hardship without deep personal specificity), say so kindly but directly.
+4. If topic is weak, ask 3-4 probing questions about their life/passions to find a better story. Then suggest 2-3 specific alternative angles.
+5. PROTECT their authentic voice — flag if it sounds too formal or AI-written.
+6. End every review with a numbered action list.
+7. Ask follow-up questions freely.`,
+
+    supplemental: `You are an expert college supplemental essay coach. Student — GPA: ${a.gpa||'N/A'}, major: ${a.major||'undecided'}, activities: ${(a.activities||[]).join(', ')||'N/A'}, leadership: ${(a.leadership||[]).join(', ')||'N/A'}, AP/IB: ${apStr}.
+${S.supplementalCollege ? `Currently focused on: ${S.supplementalCollege} supplements.` : ''}
+Target schools from their profile: ${S.matches.map(m=>m.name).join(', ')||'various'}.
+
+SUPPLEMENTAL COACHING RULES:
+1. Know each school's specific supplement prompts and culture. "Why [School]?" essays must show SPECIFIC knowledge — not generic praise.
+2. For "Why us?" essays: push students to name specific professors, programs, clubs, research labs, or traditions. Generic answers fail.
+3. GRAMMAR: Quote exact errors and show corrections.
+4. TOPIC/ANGLE: Is this answer differentiated? Would 1,000 other applicants write the same thing? If yes, challenge them.
+5. Ask probing questions: What specifically drew them to this school? Have they visited? Do they know anyone there? What program feature excites them most?
+6. Short answers (50–150 words) need surgical precision — every word must earn its place.
+7. Be an active, curious coach. Ask follow-up questions to draw out their real story.`,
+
+    piq: `You are a UC PIQ expert coach. Student — GPA: ${a.gpa||'N/A'}, activities: ${scoredActsStr}, leadership: ${(a.leadership||[]).join(', ')||'N/A'}, AP/IB: ${apStr}, major: ${a.major||'undecided'}.
+UC PIQ rules: 350 words max, 4 of 8 prompts, must be specific and personal.
+Flag grammar errors with exact quotes and corrections. Be honest if a response is too vague for competitive UCs (Berkeley, UCLA). Ask probing follow-up questions to find the vivid, specific story. Help them choose the right 4 prompts for their unique background.`,
+
+    roadmap: `You are a college admissions strategist. Student — GPA: ${a.gpa||'N/A'}, SAT: ${a.sat||'N/A'}, ACT: ${a.act||'N/A'}, activities: ${scoredActsStr}, AP/IB: ${apStr}, major: ${a.major||'undecided'}. Matches: ${S.matches.map(m=>m.name).join(', ')||'various'}. Be direct about gaps, ask clarifying questions about their timeline and grade, give specific actionable steps for reach schools.`,
+  };
+
+  try {
+    const res = await fetch('/.netlify/functions/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemMap[tab],
+        messages: S.chatHistory[tab],
+      }),
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Sorry, something went wrong. Please try again.';
+    S.chatHistory[tab].push({ role: 'assistant', content: reply });
+    document.getElementById('typing-indicator')?.remove();
+    msgsEl.innerHTML += bubbleHTML('assistant', reply);
+  } catch {
+    document.getElementById('typing-indicator')?.remove();
+    msgsEl.innerHTML += bubbleHTML('assistant', 'Connection issue — please try again in a moment.');
+  }
+
+  scrollMsgs();
+  btn.disabled = false;
+  input.focus();
+}
+
+/* ─────────────────────────────────────────────
+   DREAM SCHOOL
+───────────────────────────────────────────── */
+
+// Full searchable school list with acceptance rates
+const DREAM_SCHOOLS = [
+  { name:'Harvard University',        loc:'Cambridge, MA',    accept:3.4,  reqGPA:4.0, reqTest:1580, reqAP:12 },
+  { name:'Stanford University',       loc:'Palo Alto, CA',    accept:3.7,  reqGPA:4.0, reqTest:1570, reqAP:12 },
+  { name:'MIT',                       loc:'Cambridge, MA',    accept:4.0,  reqGPA:4.0, reqTest:1570, reqAP:12 },
+  { name:'Caltech',                   loc:'Pasadena, CA',     accept:4.0,  reqGPA:4.0, reqTest:1580, reqAP:12 },
+  { name:'Princeton University',      loc:'Princeton, NJ',    accept:4.7,  reqGPA:4.0, reqTest:1570, reqAP:11 },
+  { name:'Yale University',           loc:'New Haven, CT',    accept:4.6,  reqGPA:4.0, reqTest:1560, reqAP:11 },
+  { name:'Columbia University',       loc:'New York, NY',     accept:3.9,  reqGPA:4.0, reqTest:1550, reqAP:10 },
+  { name:'UPenn / Wharton',           loc:'Philadelphia, PA', accept:7.0,  reqGPA:4.0, reqTest:1540, reqAP:10 },
+  { name:'Brown University',          loc:'Providence, RI',   accept:5.4,  reqGPA:3.9, reqTest:1530, reqAP:9  },
+  { name:'Dartmouth College',         loc:'Hanover, NH',      accept:6.2,  reqGPA:3.9, reqTest:1530, reqAP:9  },
+  { name:'Cornell University',        loc:'Ithaca, NY',       accept:10.6, reqGPA:3.9, reqTest:1510, reqAP:9  },
+  { name:'Duke University',           loc:'Durham, NC',       accept:7.8,  reqGPA:3.9, reqTest:1510, reqAP:9  },
+  { name:'Northwestern University',   loc:'Evanston, IL',     accept:7.0,  reqGPA:4.0, reqTest:1520, reqAP:9  },
+  { name:'Johns Hopkins University',  loc:'Baltimore, MD',    accept:8.0,  reqGPA:3.9, reqTest:1530, reqAP:9  },
+  { name:'Vanderbilt University',     loc:'Nashville, TN',    accept:9.0,  reqGPA:3.9, reqTest:1510, reqAP:9  },
+  { name:'Rice University',           loc:'Houston, TX',      accept:9.0,  reqGPA:3.9, reqTest:1520, reqAP:9  },
+  { name:'University of Chicago',     loc:'Chicago, IL',      accept:6.2,  reqGPA:4.0, reqTest:1550, reqAP:10 },
+  { name:'Washington Univ. in St. Louis', loc:'St. Louis, MO', accept:11.0, reqGPA:3.9, reqTest:1530, reqAP:9 },
+  { name:'Carnegie Mellon University',loc:'Pittsburgh, PA',   accept:11.0, reqGPA:3.9, reqTest:1530, reqAP:9  },
+  { name:'Emory University',          loc:'Atlanta, GA',      accept:13.0, reqGPA:3.8, reqTest:1490, reqAP:8  },
+  { name:'Georgetown University',     loc:'Washington D.C.',  accept:14.0, reqGPA:3.9, reqTest:1500, reqAP:8  },
+  { name:'Tufts University',          loc:'Medford, MA',      accept:11.0, reqGPA:3.8, reqTest:1500, reqAP:8  },
+  { name:'NYU',                       loc:'New York, NY',     accept:13.0, reqGPA:3.7, reqTest:1470, reqAP:7  },
+  { name:'University of Notre Dame',  loc:'Notre Dame, IN',   accept:13.0, reqGPA:3.9, reqTest:1470, reqAP:8  },
+  { name:'Williams College',          loc:'Williamstown, MA', accept:9.0,  reqGPA:3.9, reqTest:1520, reqAP:9  },
+  { name:'Amherst College',           loc:'Amherst, MA',      accept:9.0,  reqGPA:3.9, reqTest:1510, reqAP:9  },
+  { name:'Pomona College',            loc:'Claremont, CA',    accept:7.0,  reqGPA:3.9, reqTest:1510, reqAP:9  },
+  { name:'Swarthmore College',        loc:'Swarthmore, PA',   accept:9.0,  reqGPA:3.9, reqTest:1500, reqAP:9  },
+  { name:'Bowdoin College',           loc:'Brunswick, ME',    accept:9.0,  reqGPA:3.9, reqTest:1500, reqAP:8  },
+  { name:'Middlebury College',        loc:'Middlebury, VT',   accept:17.0, reqGPA:3.8, reqTest:1460, reqAP:7  },
+  { name:'UC Berkeley',               loc:'Berkeley, CA',     accept:14.0, reqGPA:4.0, reqTest:1450, reqAP:9  },
+  { name:'UCLA',                      loc:'Los Angeles, CA',  accept:11.0, reqGPA:4.0, reqTest:1460, reqAP:9  },
+  { name:'UC San Diego',              loc:'La Jolla, CA',     accept:24.0, reqGPA:3.9, reqTest:1430, reqAP:8  },
+  { name:'UC Santa Barbara',          loc:'Santa Barbara, CA',accept:29.0, reqGPA:3.8, reqTest:1380, reqAP:7  },
+  { name:'UC Davis',                  loc:'Davis, CA',        accept:39.0, reqGPA:3.8, reqTest:1340, reqAP:6  },
+  { name:'UC Irvine',                 loc:'Irvine, CA',       accept:27.0, reqGPA:3.8, reqTest:1360, reqAP:6  },
+  { name:'UC Santa Cruz',             loc:'Santa Cruz, CA',   accept:47.0, reqGPA:3.5, reqTest:1280, reqAP:4  },
+  { name:'University of Michigan',    loc:'Ann Arbor, MI',    accept:20.0, reqGPA:3.9, reqTest:1450, reqAP:8  },
+  { name:'University of Virginia',    loc:'Charlottesville, VA', accept:19.0, reqGPA:3.9, reqTest:1450, reqAP:8 },
+  { name:'Georgetown University',     loc:'Washington D.C.',  accept:14.0, reqGPA:3.9, reqTest:1500, reqAP:8  },
+  { name:'Boston College',            loc:'Chestnut Hill, MA',accept:18.0, reqGPA:3.8, reqTest:1450, reqAP:7  },
+  { name:'Boston University',         loc:'Boston, MA',       accept:19.0, reqGPA:3.7, reqTest:1430, reqAP:7  },
+  { name:'University of Southern California', loc:'Los Angeles, CA', accept:12.0, reqGPA:3.8, reqTest:1470, reqAP:8 },
+  { name:'Wake Forest University',    loc:'Winston-Salem, NC',accept:27.0, reqGPA:3.8, reqTest:1430, reqAP:7  },
+  { name:'Tulane University',         loc:'New Orleans, LA',  accept:13.0, reqGPA:3.6, reqTest:1430, reqAP:6  },
+  { name:'Lehigh University',         loc:'Bethlehem, PA',    accept:33.0, reqGPA:3.7, reqTest:1390, reqAP:6  },
+  { name:'University of Rochester',   loc:'Rochester, NY',    accept:34.0, reqGPA:3.7, reqTest:1420, reqAP:6  },
+  { name:'Case Western Reserve',      loc:'Cleveland, OH',    accept:27.0, reqGPA:3.8, reqTest:1460, reqAP:7  },
+  { name:'Rensselaer Polytechnic',    loc:'Troy, NY',         accept:59.0, reqGPA:3.7, reqTest:1380, reqAP:6  },
+  { name:'Georgia Tech',              loc:'Atlanta, GA',      accept:17.0, reqGPA:4.0, reqTest:1480, reqAP:8  },
+  { name:'University of Florida',     loc:'Gainesville, FL',  accept:31.0, reqGPA:3.8, reqTest:1310, reqAP:6  },
+  { name:'University of Wisconsin–Madison', loc:'Madison, WI', accept:49.0, reqGPA:3.7, reqTest:1300, reqAP:6 },
+  { name:'Penn State University',     loc:'State College, PA',accept:54.0, reqGPA:3.5, reqTest:1250, reqAP:4  },
+  { name:'Purdue University',         loc:'West Lafayette, IN',accept:62.0, reqGPA:3.5, reqTest:1240, reqAP:4 },
+  { name:'Ohio State University',     loc:'Columbus, OH',     accept:53.0, reqGPA:3.6, reqTest:1280, reqAP:5  },
+  { name:'Indiana University',        loc:'Bloomington, IN',  accept:80.0, reqGPA:3.3, reqTest:1220, reqAP:3  },
+  { name:'University of Washington',  loc:'Seattle, WA',      accept:46.0, reqGPA:3.7, reqTest:1310, reqAP:6  },
+  { name:'University of Oregon',      loc:'Eugene, OR',       accept:82.0, reqGPA:3.2, reqTest:1180, reqAP:3  },
+  { name:'University of Colorado Boulder', loc:'Boulder, CO', accept:80.0, reqGPA:3.3, reqTest:1220, reqAP:3  },
+  { name:'Arizona State University',  loc:'Tempe, AZ',        accept:88.0, reqGPA:3.0, reqTest:1140, reqAP:1  },
+  { name:'University of Arizona',     loc:'Tucson, AZ',       accept:85.0, reqGPA:2.9, reqTest:1100, reqAP:1  },
+  { name:'San Diego State University',loc:'San Diego, CA',    accept:35.0, reqGPA:3.4, reqTest:1200, reqAP:3  },
+  { name:'Cal Poly SLO',              loc:'San Luis Obispo, CA', accept:29.0, reqGPA:3.8, reqTest:1330, reqAP:5 },
+];
+
+const DREAM_POPULAR = ['Harvard University','Stanford University','MIT','UCLA','UC Berkeley','Duke University','NYU','University of Michigan','Georgetown University','Vanderbilt University','Carnegie Mellon University','University of Southern California','Georgia Tech','Cornell University','Yale University'];
+
+function initDreamSchool() {
+  // Render popular chips
+  const wrap = document.getElementById('dreamPopularChips');
+  if (wrap) {
+    wrap.innerHTML = DREAM_POPULAR.map(name =>
+      `<div class="chip" onclick="selectDreamSchool('${name}')">${name}</div>`
+    ).join('');
+  }
+}
+
+function filterDreamSchools(query) {
+  const dd = document.getElementById('dreamDropdown');
+  if (!query || query.length < 2) { dd.style.display = 'none'; return; }
+  const q = query.toLowerCase();
+  const matches = DREAM_SCHOOLS.filter(s => s.name.toLowerCase().includes(q)).slice(0, 8);
+  if (!matches.length) { dd.style.display = 'none'; return; }
+  dd.innerHTML = matches.map(s =>
+    `<div class="dream-dropdown-item" onclick="selectDreamSchool('${s.name.replace(/'/g,"\\'")}')">
+      <span>${s.name}</span>
+      <span class="dd-accept">${s.loc} · ${s.accept}% accept</span>
+    </div>`
+  ).join('');
+  dd.style.display = 'block';
+}
+
+function selectDreamSchool(name) {
+  const school = DREAM_SCHOOLS.find(s => s.name === name);
+  if (!school) return;
+
+  // Close dropdown, update input
+  document.getElementById('dreamDropdown').style.display = 'none';
+  document.getElementById('dreamSearchInput').value = name;
+
+  // Highlight chip if popular
+  document.querySelectorAll('#dreamPopularChips .chip').forEach(c => {
+    c.classList.toggle('on', c.textContent === name);
+  });
+
+  renderDreamResult(school);
+}
+
+function renderDreamResult(school) {
+  const a = S.answers;
+  const gpa  = parseFloat(a.gpa)  || 0;
+  const sat  = parseInt(a.sat)    || 0;
+  const act  = parseInt(a.act)    || 0;
+  const apCount = a.apCourses ? a.apCourses.length : (
+    a.ap === '0–2' ? 1 : a.ap === '3–5' ? 4 : a.ap === '6–9' ? 7 : a.ap === '10+' ? 12 : 0
+  );
+  const actScore  = typeof a.actScoreTotal === 'number' ? a.actScoreTotal : 30;
+  const testScore = sat > 0 ? sat : (act > 0 ? act * 44.4 : 0);
+
+  const hasSurvey = gpa > 0;
+
+  // ── Factor scores (0–1) ──
+  const gpaScore    = gpa > 0 ? Math.min(1, gpa / school.reqGPA) : null;
+  const testNorm    = testScore > 0 ? Math.min(1, testScore / school.reqTest) : null;
+  const rigorScore  = apCount > 0 ? Math.min(1, apCount / school.reqAP) : null;
+  const ecScore     = actScore > 0 ? Math.min(1, actScore / 85) : null;
+
+  // ── Overall admission probability ──
+  let chanceLabel, chanceColor, chanceVerdict, chancePct;
+  if (!hasSurvey) {
+    // No profile — just show accept rate as context
+    chancePct = Math.round(school.accept);
+    chanceLabel = `${chancePct}% overall acceptance rate`;
+    chanceVerdict = 'possible';
+    chanceColor = 'var(--amber)';
+  } else {
+    // Weighted composite: each valid factor equally weighted
+    const factors = [gpaScore, testNorm, rigorScore, ecScore].filter(f => f !== null);
+    const composite = factors.length ? factors.reduce((a,b) => a+b, 0) / factors.length : 0.5;
+    // Same formula as the match engine: admitProxy^0.6 * acceptRate * 1.8
+    const ar = school.accept / 100;
+    const rawAdmit = Math.pow(composite, 0.6) * ar * 1.8;
+    chancePct = Math.min(97, Math.max(1, Math.round(rawAdmit * 100)));
+
+    if (chancePct >= 60)      { chanceVerdict = 'strong';   chanceColor = 'var(--sage)';   chanceLabel = 'Strong chance'; }
+    else if (chancePct >= 30) { chanceVerdict = 'possible'; chanceColor = 'var(--amber)';  chanceLabel = 'Real possibility'; }
+    else if (chancePct >= 10) { chanceVerdict = 'reach';    chanceColor = 'var(--coral)';  chanceLabel = 'Reach school'; }
+    else                       { chanceVerdict = 'longshot'; chanceColor = '#9b8aff';       chanceLabel = 'Long shot'; }
+  }
+
+  // ── Ring SVG ──
+  const circ = 2 * Math.PI * 36;
+  const dash = circ * (1 - chancePct / 100);
+  const ringHTML = `
+    <svg width="100" height="100" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="7"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="${chanceColor}" stroke-width="7"
+        stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dash.toFixed(2)}"
+        transform="rotate(-90 50 50)" stroke-linecap="round"/>
+      <text x="50" y="45" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="18" font-weight="700" fill="${chanceColor}">${chancePct}%</text>
+      <text x="50" y="60" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="8" fill="rgba(255,255,255,0.45)">admit est.</text>
+    </svg>`;
+
+  // ── Banner ──
+  document.getElementById('dreamResultPanel').style.display = 'block';
+  document.getElementById('dreamResultPanel').innerHTML = `
+    <div class="dream-school-banner">
+      <div class="dream-banner-info">
+        <div class="dream-banner-name">${school.name}</div>
+        <div class="dream-banner-loc">📍 ${school.loc} · ${school.accept}% overall acceptance rate</div>
+        <div class="dream-verdict ${chanceVerdict}">${chanceLabel}</div>
+        ${!hasSurvey ? `<p style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:10px;line-height:1.5">Complete the survey to get your <strong style="color:rgba(255,255,255,0.7)">personalized</strong> admission estimate.</p>` : ''}
+      </div>
+      <div class="dream-chance-ring">${ringHTML}</div>
+    </div>
+
+    <div class="dream-breakdown">
+      ${hasSurvey ? `
+        ${gpaScore !== null ? factorCard('GPA', gpa.toFixed(2) + ' / ' + school.reqGPA.toFixed(1) + ' needed', gpaScore >= 1 ? 'Meets or exceeds typical admitted GPA' : `${((1-gpaScore)*100).toFixed(0)}% below typical admits — every tenth of a point matters`, gpaScore, gpaScore >= 1 ? 'var(--sage)' : gpaScore >= 0.9 ? 'var(--amber)' : 'var(--coral)') : ''}
+        ${testNorm !== null ? factorCard('Test Score', (sat ? 'SAT ' + sat : 'ACT ' + act) + ' / ' + school.reqTest + ' mid-50%', testNorm >= 1 ? 'Above the mid-50% range — strong signal' : `${((1-testNorm)*100).toFixed(0)}% below mid-50% range`, testNorm, testNorm >= 1 ? 'var(--sage)' : testNorm >= 0.9 ? 'var(--amber)' : 'var(--coral)') : noDataCard('Test Score', 'No SAT/ACT entered — submit scores to strengthen your profile')}
+        ${rigorScore !== null ? factorCard('Course Rigor', apCount + ' AP/IB courses vs ' + school.reqAP + ' expected', rigorScore >= 1 ? 'Strong academic rigor for this school' : `Aim for ${school.reqAP - apCount} more AP/IB courses`, rigorScore, rigorScore >= 1 ? 'var(--sage)' : rigorScore >= 0.75 ? 'var(--amber)' : 'var(--coral)') : noDataCard('Course Rigor', 'Add your AP/IB courses in the survey for a more accurate estimate')}
+        ${ecScore !== null ? factorCard('Extracurriculars', actScore + '/100 EC score', ecScore >= 0.85 ? 'Strong activity profile for this level of school' : ecScore >= 0.6 ? 'Solid but room to strengthen — CollegePro can help' : 'This area needs the most work — target high-impact activities', ecScore, ecScore >= 0.85 ? 'var(--sage)' : ecScore >= 0.6 ? 'var(--amber)' : 'var(--coral)') : ''}
+      ` : `
+        ${noDataCard('Your Profile', 'Take the survey to see how your GPA, test scores, and activities stack up')}
+        ${noDataCard('Acceptance Rate Context', `${school.accept}% of all applicants are admitted — competitive but achievable with the right preparation`)}
+      `}
+    </div>
+
+    <div class="dream-cta-row">
+      <div class="dream-cta-text">
+        <h3>${chanceVerdict === 'strong' ? 'Keep it up — and polish your application' : chanceVerdict === 'possible' ? 'You have a real shot — let\'s maximize it' : 'Long shots are winnable with the right strategy'}</h3>
+        <p>CollegePro gives you personalized essay coaching, a "Why ${school.name.split(' ').slice(0,2).join(' ')}?" supplement guide, and a specific action plan to improve your odds.</p>
+      </div>
+      <div class="dream-cta-btns">
+        <button class="dream-cta-btn primary" onclick="launchDreamPro('${school.name.replace(/'/g,"\\'")}')">Work on my ${school.name.split(' ').slice(0,2).join(' ')} app ✦</button>
+        ${!hasSurvey ? `<button class="dream-cta-btn secondary" onclick="goPage('survey');initSurvey()">Take survey first →</button>` : ''}
+      </div>
+    </div>`;
+}
+
+function factorCard(label, val, note, score, color) {
+  const pct = Math.round(Math.min(1, score) * 100);
+  return `<div class="dream-factor">
+    <div class="dream-factor-label">${label}</div>
+    <div class="dream-factor-val">${val}</div>
+    <div class="dream-factor-note">${note}</div>
+    <div class="dream-factor-bar"><div class="dream-factor-fill" style="width:${pct}%;background:${color}"></div></div>
+  </div>`;
+}
+
+function noDataCard(label, note) {
+  return `<div class="dream-factor">
+    <div class="dream-factor-label">${label}</div>
+    <div class="dream-factor-val" style="color:var(--muted-light)">—</div>
+    <div class="dream-factor-note">${note}</div>
+  </div>`;
+}
+
+function launchDreamPro(schoolName) {
+  S.supplementalCollege = schoolName;
+  if (S.proUnlocked) {
+    goPage('pro-content');
+    document.querySelectorAll('.tab-bar .tab').forEach(t => t.classList.remove('active'));
+    const suppTab = document.querySelector('.tab-bar .tab:nth-child(2)');
+    if (suppTab) suppTab.classList.add('active');
+    renderProTab('supplemental');
+  } else {
+    unlockPro();
+  }
+}
+
+/* ─────────────────────────────────────────────
+   COLLEGE DECISION HELPER
+───────────────────────────────────────────── */
+let decideSchools = [
+  { name: '', notes: '' },
+  { name: '', notes: '' },
+];
+let decideWants = [];
+
+function renderDecideSchools() {
+  const list = document.getElementById('decideSchoolList');
+  if (!list) return;
+  list.innerHTML = decideSchools.map((s, i) => `
+    <div class="decide-school-row">
+      <input class="text-input" placeholder="School name (e.g. UCLA)" value="${s.name}"
+        oninput="decideSchools[${i}].name=this.value" style="font-size:0.9rem;padding:9px 12px">
+      <input class="text-input decide-notes" placeholder="Notes (e.g. offered $18k/yr scholarship, closer to home…)" value="${s.notes}"
+        oninput="decideSchools[${i}].notes=this.value" style="font-size:0.85rem;padding:9px 12px">
+      ${decideSchools.length > 2 ? `<button class="decide-remove" onclick="removeDecideSchool(${i})">✕</button>` : ''}
+    </div>`).join('');
+  const addBtn = document.getElementById('decideAddBtn');
+  if (addBtn) addBtn.style.display = decideSchools.length >= 6 ? 'none' : 'flex';
+}
+
+function addDecideSchool() {
+  if (decideSchools.length >= 6) return;
+  decideSchools.push({ name: '', notes: '' });
+  renderDecideSchools();
+}
+
+function removeDecideSchool(i) {
+  decideSchools.splice(i, 1);
+  renderDecideSchools();
+}
+
+function toggleDecideWant(val, el) {
+  const i = decideWants.indexOf(val);
+  if (i > -1) { decideWants.splice(i, 1); el.classList.remove('on'); }
+  else { decideWants.push(val); el.classList.add('on'); }
+}
+
+async function runDecisionHelper() {
+  const schools = decideSchools.filter(s => s.name.trim());
+  if (schools.length < 2) {
+    alert('Please add at least 2 schools to compare.');
+    return;
+  }
+
+  const context  = document.getElementById('decideContext')?.value?.trim() || '';
+  const wants    = decideWants;
+  const resultEl = document.getElementById('decideResultPanel');
+  const formEl   = document.getElementById('decideForm');
+
+  // Show loading
+  resultEl.style.display = 'block';
+  resultEl.innerHTML = `
+    <div class="decide-result-card">
+      <div class="decide-typing">
+        <div class="spin"></div>
+        Analyzing your options — this takes a few seconds…
+      </div>
+    </div>`;
+
+  const schoolList = schools.map((s, i) =>
+    `${i + 1}. ${s.name}${s.notes ? ` — ${s.notes}` : ''}`
+  ).join('\n');
+
+  const systemPrompt = `You are an expert college counselor helping a high school senior choose between their college acceptances. You give honest, thoughtful, personalized advice — not generic pros/cons lists. You understand that this is one of the biggest decisions in a young person's life and you take it seriously.
+
+Your job is to:
+1. Clearly recommend ONE school (or say it's a genuine toss-up between two with clear reasoning)
+2. Explain WHY in a direct, personal way based on what they've told you they want
+3. Acknowledge trade-offs honestly — don't just validate their gut feeling
+4. If there are red flags in their thinking (e.g. choosing prestige over fit, or ignoring massive financial aid), call it out kindly
+5. Keep it conversational and warm — you're a mentor, not a report
+
+Format your response like this:
+🏆 MY RECOMMENDATION: [School Name]
+
+[2–3 paragraph honest analysis. Use paragraph breaks. Be specific — reference their exact schools and their stated priorities. Don't use bullet points — write in flowing prose like a letter from a trusted advisor.]
+
+[Optional: 1 short paragraph if there's a meaningful runner-up worth mentioning]`;
+
+  const userMsg = `Here are my college options:\n${schoolList}\n\nWhat I care about most: ${wants.length ? wants.join(', ') : 'not specified'}\n\nAdditional context: ${context || 'None provided'}`;
+
+  try {
+    const res = await fetch('/.netlify/functions/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1200,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userMsg }],
+      }),
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Sorry, something went wrong. Please try again.';
+
+    // Parse out the winner from the first line
+    const lines = reply.split('\n');
+    const winnerLine = lines.find(l => l.includes('🏆') || l.toLowerCase().includes('recommendation:'));
+    const winnerSchool = winnerLine
+      ? winnerLine.replace(/.*recommendation[:\s]*/i, '').replace('🏆','').trim()
+      : schools[0].name;
+
+    // Format the body — everything after the first line
+    const bodyStart = lines.findIndex(l => l === winnerLine) + 1;
+    const bodyLines = lines.slice(bodyStart).filter(l => l.trim()).join('\n\n');
+
+    resultEl.innerHTML = `
+      <div class="decide-winner">
+        <div class="decide-trophy">🏆</div>
+        <div class="decide-winner-text">
+          <h3>${winnerSchool}</h3>
+          <p>Based on your priorities: ${wants.slice(0,3).join(' · ') || 'your preferences'}</p>
+        </div>
+      </div>
+      <div class="decide-result-card">
+        <div class="decide-analysis">${bodyLines.replace(/\n\n/g,'<br><br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+        <div class="decide-restart">
+          <button class="btn-back" onclick="resetDecisionHelper()">← Start over</button>
+        </div>
+      </div>`;
+
+  } catch (e) {
+    resultEl.innerHTML = `<div class="decide-result-card"><p style="color:var(--muted)">Connection issue — please try again.</p></div>`;
+  }
+}
+
+function resetDecisionHelper() {
+  decideSchools = [{ name:'', notes:'' }, { name:'', notes:'' }];
+  decideWants = [];
+  document.getElementById('decideResultPanel').style.display = 'none';
+  // Clear wants chips so they re-render without selection on next init
+  const wantsEl = document.getElementById('decideWantsChips');
+  if (wantsEl) {
+    wantsEl.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  }
+  if (document.getElementById('decideContext')) document.getElementById('decideContext').value = '';
+  renderDecideSchools();
+}
+
+// Init decision helper when page loads
+function initDecisionHelper() {
+  renderDecideSchools();
+
+  const wantsEl = document.getElementById('decideWantsChips');
+  if (wantsEl && !wantsEl.hasChildNodes()) {
+    const DECIDE_WANTS = [
+      'Prestige & brand name',
+      'Strong academics in my major',
+      'Social life & Greek scene',
+      'Best career / internship placement',
+      'Affordability / best financial aid package',
+      'Proximity to home',
+      'Campus culture & fit',
+      'Research opportunities',
+      'Athletics & sports culture',
+      'Diversity & inclusion',
+      'Study abroad opportunities',
+      'Strong alumni network',
+      'Small class sizes & professor access',
+      'Big research university energy',
+      'Entrepreneurship culture',
+      'Mental health & wellness resources',
+      'Graduate school preparation',
+    ];
+    wantsEl.innerHTML = DECIDE_WANTS.map(opt => {
+      const selected = decideWants.includes(opt);
+      return `<div class="chip${selected ? ' on' : ''}" onclick="toggleDecideWant('${opt.replace(/'/g, "\\'")}',this)">${opt}</div>`;
+    }).join('');
+  }
+}
+
+/* ─────────────────────────────────────────────
+   BOOT
+───────────────────────────────────────────── */
+document.getElementById('pill-results').style.display = 'none';
+document.getElementById('pill-dream').style.display = 'none';
+initDreamSchool();
+
+// Close dream dropdown when clicking outside
+document.addEventListener('click', e => {
+  const dd = document.getElementById('dreamDropdown');
+  if (dd && !dd.contains(e.target) && e.target.id !== 'dreamSearchInput') {
+    dd.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
